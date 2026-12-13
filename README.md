@@ -1,0 +1,66 @@
+<div align="center">
+  <h1>Seraph</h1>
+  <p>
+    <strong>Roblox macOS External</strong><br>
+    ARM64 & X86_64 - version-b1d67a8b6a484cff<br>
+    by <a href="https://github.com/sera9h">@sera9h</a>
+  </p>
+</div>
+
+> [!CAUTION]
+> This project is intended strictly for educational and research purposes only.
+> It is not designed, intended, or endorsed for use in any form of cheating, hacking, or violation of a game's Terms of Service.
+>
+> The author assumes no responsibility for how this code is used by others. Any misuse is solely the responsibility of the end user.
+>
+> By using or modifying this code, you agree that you understand and accept these terms.
+
+> [!NOTE]
+> This is a **work in progress**. Expect things to be unfinished or buggy. Contributions are welcome.
+
+## Features
+
+- **ESP**: boxes, skeletons and tracers, reprojected every frame so they stay on the player
+- **Aimbot**: camera or mouse mode, smoothness slider, always-on or lock-on, team / friend / alive / wall checks, whitelist
+- **Custom trigger key**: any keyboard key or mouse button, thumb buttons (Mouse 4 / Mouse 5) included
+- **Triggerbot** and **hitbox expander**
+- **macOS-style dark UI**: open and close it with **Right Shift** or the **S** button
+
+## Building
+
+Requirements: macOS, Xcode command line tools, CMake, Node.js and Rust.
+
+```bash
+cd frontend
+npm install
+npx tauri build --bundles app
+```
+
+The app is written to `frontend/src-tauri/target/release/bundle/macos/Seraph.app` (the backend is built along with it).
+
+Then, from the repo root, run `./codesign.sh` once so Seraph can read Roblox (Roblox must be closed; it is re-signed).
+
+On first launch, allow Seraph in **System Settings → Privacy & Security** (Accessibility and Input Monitoring).
+
+## Dumping offsets
+
+1. Download the 2.2.4 place file from [Theo's Rbx Dumper V2](https://git.imtheo.lol/theo/RbxDumperV2/releases/download/2.2.4/release.zip).
+2. Extract the zip and open `place.rbxl` in [Roblox Studio](https://create.roblox.com/docs/studio/setup).
+3. Publish the place to Roblox.
+4. Open Terminal in this repo's root folder and run `./codesign.sh`.
+5. Join the published dumper game in Roblox.
+6. Run `./dumper/build.sh`.
+7. Run `./dumper/build/dumper` to dump offsets for the running client.
+
+Offsets go to `backend/src/update`. If that folder isn't there, they go to `dumper/build`.
+
+## Credits
+
+- **Seraph** by [@sera9h](https://github.com/sera9h)
+- Based on software originally created by falrux. Seraph is a modified and rebranded version of it (see [LICENSE.md](LICENSE.md)).
+- The dumper is inspired by [Theo's Rbx Dumper V2](https://git.imtheo.lol/theo/RbxDumperV2/releases/tag/2.2.4).
+
+<div align="center">
+  <br>
+  <strong>Found a bug or a crash? <a href="https://github.com/sera9h/rblx-external-macos/issues">Open an issue on GitHub</a>.</strong>
+</div>

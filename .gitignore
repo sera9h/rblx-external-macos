@@ -1,0 +1,9 @@
+.DS_Store
+backend/build/
+backend/archive/
+dumper/build/
+dumper/build-*/
+dumper/offsets.hpp
+dumper/*.tmp
+.vscode/*
+.lh/

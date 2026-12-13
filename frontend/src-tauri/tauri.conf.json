@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Seraph",
+  "version": "0.1.0",
+  "identifier": "com.sera9h.seraph",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1421",
+    "beforeBuildCommand": "npm run build && ../backend/build.sh",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "Seraph",
+        "width": 800,
+        "height": 600,
+        "visible": false,
+        "decorations": false,
+        "transparent": true,
+        "acceptFirstMouse": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "macOS": {
+      "files": {
+        "MacOS/backend": "../../backend/build/backend",
+        "Resources/fonts/Cera Pro Medium.otf": "../src/assets/fonts/Cera Pro Medium.otf",
+        "Resources/fonts/Cera Pro Regular.otf": "../src/assets/fonts/Cera Pro Regular.otf"
+      }
+    }
+  }
+}

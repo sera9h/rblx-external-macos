@@ -1,0 +1,231 @@
+// temporary config until the ui is done
+
+/////////////////////////////////////////////
+// here's the list of default keybinds for my config so you don't have to skim through this file
+
+// Toggles:
+// F1 = ESP
+// F2 = Aimbot
+// F3 = Triggerbot
+// F4 = Fly
+// F5 = Freecam
+// F6 = InfJump
+// F7 = Noclip
+// F8 = ClickTP
+
+// Triggers:
+// Right Mouse = Aimbot
+// Control + Left Mouse = ClickTP
+
+// Movement:
+// normal WASD for Fly movement
+// Space = Fly Up
+// Control = Fly Down
+/////////////////////////////////////////////
+
+{
+    "whitelist": {
+        "universal": false,
+        "players": [],
+        "aimbot": [],
+        "esp": [],
+        "hitboxexpander": []
+    },
+
+    "esp": {
+        "enabled": true,
+        "style": "2D_Box", // "2D_Box", "3D_Box", "2D_Camera", "Engine_Chams"
+        "skeleton": false,
+        "tracers": false,
+        "toggle": "F1",
+        "stabilizer": true,
+        "smoothing": true,
+        "friendcheck": false,
+        "allow_localplayer": false,
+        "allow_localplayer_team": false,
+        "humanoids": false,
+        "player_name": true,
+        "health_label": true,
+        "health_bar": true,
+        "distance_limit_max": 0, // if it's 0 then it will be unlimited (in studs btw)
+    },
+
+    "aimbot": {
+        "enabled": false,
+        "toggle": "F2",
+        "trigger": "Right Mouse",
+        "always_on": false, // aim all the time, without holding the trigger
+        "mode": "Camera", // "Camera", "Mouse", "Silent", "SilentGrab" (silentgrab only works in fling things and people)
+        "part": "Head", // "Head", "Torso", "ArmL", "ArmR", "LegL", "LegR", "Random"
+        "closest_to": "Mouse", // "Mouse", "Player", "Hybrid"
+        "lock_on": true,
+        "smoothness": 0, // 0 = instant snap, 100 = very slow glide (camera and mouse modes)
+        "teamcheck": true,
+        "friendcheck": false,
+        "alivecheck": true,
+        "wallcheck": false,
+        "humanoids": false
+    },
+
+    "fovcircle": {
+        "enabled": false,
+        "toggle": "",
+        "radius": 220,
+        "thickness": 2,
+        "fill": true,
+        "fill_transparency": 85,
+        "color": "#ffffff"
+    },
+
+    "radar": {
+        "enabled": false,
+        "buildings": true,
+        "players": true,
+        "player_glow": true,
+        "allow_localplayer_team": false,
+        "set_roof_opacity": true,
+        "roof_opacity": 20,
+        "humanoids": false,
+        "size": 180,
+        "shape": "Square", // "Square", "Circle"
+        "target_display": "3D_Parts" // "2D_Dot", "3D_Parts"
+    },
+
+    "triggerbot": {
+        "enabled": false,
+        "toggle": "F3",
+        "teamcheck": true,
+        "friendcheck": false,
+        "alivecheck": true,
+        "wallcheck": true,
+        "delay": 1, // milliseconds
+        "randomized_delay": false,
+        "randomized_delay_range": "1-28",
+        "randomized_reaction_time": false,
+        "randomized_reaction_time_range": "128-210",
+        "humanoids": false
+    },
+
+    "fly": {
+        "enabled": false,
+        "toggle": "F4",
+        "speed": 100.0,
+        "hover": 3.0,
+        "forward": "W",
+        "left": "A",
+        "back": "S",
+        "right": "D",
+        "up": "Space",
+        "down": "Control"
+    },
+
+    "walkspeed": {
+        "enabled": false,
+        "toggle": "",
+        "speed": 17.6
+    },
+
+    "jumppower": {
+        "enabled": false,
+        "toggle": "",
+        "value": 50
+    },
+
+    "jumpheight": {
+        "enabled": false,
+        "toggle": "",
+        "value": 7.2
+    },
+
+    "usejumppower": {
+        "enabled": false,
+        "toggle": "",
+        "value": false
+    },
+
+    "velocityspeed": {
+        "enabled": false,
+        "toggle": "",
+        "speed": 100.0
+    },
+
+    "freecam": {
+        "enabled": false,
+        "toggle": "F5",
+        "speed": 100.0
+    },
+
+    "infjump": {
+        "enabled": false,
+        "toggle": "F6"
+    },
+
+    "gravity": {
+        "enabled": false,
+        "toggle": "",
+        "value": 0
+    },
+
+    "fullbright": {
+        "enabled": false,
+        "toggle": ""
+    },
+
+    "fov": {
+        "enabled": false,
+        "toggle": "",
+        "value": 70
+    },
+
+    "nofog": {
+        "enabled": false,
+        "toggle": ""
+    },
+
+    "unlockedcamerazoom": {
+        "enabled": false,
+        "toggle": ""
+    },
+
+    "spectate": {
+        "enabled": false,
+        "toggle": "",
+        "username": ""
+    },
+
+    "clicktp": {
+        "enabled": false,
+        "toggle": "F8",
+        "trigger": "Control + Left Mouse"
+    },
+
+    "hitboxexpander": {
+        "enabled": false,
+        "toggle": "",
+        "size": 4.0,
+        "friendcheck": false,
+        "humanoids": false,
+        "allow_localplayer": false,
+        "allow_localplayer_team": false
+    },
+
+    "noclip": {
+        "enabled": false,
+        "toggle": "F7"
+    },
+
+    "desync": {
+        "enabled": false,
+        "trigger": "E"
+    },
+
+    "chams": {
+        "style": "Wireframe", // "Wireframe", "Ghost"
+        "color": "Green", // "Red", "Green", "Yellow", "Blue", "Pink", "Cyan", "Normal"
+        "friendcheck": false,
+        "humanoids": false,
+        "allow_localplayer": true,
+        "allow_localplayer_team": true
+    }
+}
+
