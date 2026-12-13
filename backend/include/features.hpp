@@ -130,6 +130,9 @@ struct Frame {
     bool box3d = false;
     visual::Vec2 tracer[2]{};
     bool hasTracer = false;
+    visual::Vec2 head{};
+    float headRadius = 0;
+    bool hasHead = false;
     float health = 0;
     float maxHealth = 0;
     float width = 0;
@@ -145,6 +148,9 @@ struct Frame {
     visual::Vec3 tracerFrom{};
     visual::Vec3 tracerTo{};
     bool tracerWorld = false;
+    visual::Vec3 head3{};
+    float headSize3 = 0;
+    bool headWorld = false;
     uintptr_t owner = 0;  // character this frame was built from
     bool gone = false;    // dead / no character: don't keep showing the last box
 };

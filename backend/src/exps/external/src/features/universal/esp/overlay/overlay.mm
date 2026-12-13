@@ -206,7 +206,7 @@ static void drawPlayer(const esp::Frame& frame, CGFloat health, NSRect box) {
     NSColor* team = frameColor(frame);
     NSColor* stroke = strokeColor(team);
 
-    if (espOn && cfg.style != "3D_Box") {
+    if (espOn && cfg.style != "3D_Box" && config::current().boolean("esp", "box")) {
         NSBezierPath* outline = [NSBezierPath bezierPath];
         if (cfg.style == "2D_Camera") {
             CGFloat x = NSMinX(box), y = NSMinY(box), r = NSMaxX(box), b = NSMaxY(box);
@@ -268,7 +268,7 @@ extern "C" void drawFrames(NSRect bounds) {
         [stroke setStroke];
         NSBezierPath* lines = [NSBezierPath bezierPath];
         lines.lineWidth = fmaxf(1.5f, NSHeight(box) * 0.006f);
-        if (espOn && cfg.style == "3D_Box" && frame.box3d) {
+        if (espOn && cfg.style == "3D_Box" && frame.box3d && config::current().boolean("esp", "box")) {
             for (int i = 0; i < 8; i++) for (int bit = 1; bit <= 4; bit *= 2) {
                 if (i & bit) continue;
                 auto a = frame.corners[i], b = frame.corners[i | bit];
@@ -289,6 +289,17 @@ extern "C" void drawFrames(NSRect bounds) {
 
         if (!frame.visible)
             continue;
+
+        if (espOn && frame.hasHead && config::current().boolean("esp", "head_dot")) {
+            CGFloat r = fminf(fmaxf(frame.headRadius * sx * 0.45f, 2.5f), 8.0f);
+            NSRect dot = NSMakeRect(frame.head.x * sx - r, frame.head.y * sy - r, r * 2, r * 2);
+            NSBezierPath* circle = [NSBezierPath bezierPathWithOvalInRect:dot];
+            [stroke setFill];
+            [circle fill];
+            [[NSColor colorWithWhite:0 alpha:0.6] setStroke];
+            circle.lineWidth = 1;
+            [circle stroke];
+        }
 
         CGFloat health = 0.0f;
         if (std::isfinite(frame.health) && std::isfinite(frame.maxHealth) && frame.maxHealth > 0.0f)

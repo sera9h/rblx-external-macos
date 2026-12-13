@@ -35,7 +35,9 @@
     "esp": {
         "enabled": true,
         "style": "2D_Box", // "2D_Box", "3D_Box", "2D_Camera", "Engine_Chams"
+        "box": true,
         "skeleton": false,
+        "head_dot": false,
         "tracers": false,
         "toggle": "F1",
         "stabilizer": true,

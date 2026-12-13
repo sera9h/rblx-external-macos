@@ -92,6 +92,17 @@ static bool validBox(const Rect& box, float width, float height) {
     return box.width <= width * 2 && box.height <= height * 2;
 }
 
+// head center + its on-screen radius
+static void projectHead(const visual::State& state, Frame& frame) {
+    visual::Vec2 center{}, top{};
+    frame.hasHead = visual::project(state, frame.head3, center) &&
+                    visual::project(state, {frame.head3.x, frame.head3.y + frame.headSize3, frame.head3.z}, top);
+    if (!frame.hasHead)
+        return;
+    frame.head = center;
+    frame.headRadius = std::hypot(top.x - center.x, top.y - center.y);
+}
+
 // re-project a frame with a newer camera (draw thread)
 bool reproject(Frame& frame, const visual::State& state) {
     frame.width = state.width;
@@ -140,6 +151,9 @@ bool reproject(Frame& frame, const visual::State& state) {
 
     if (frame.tracerWorld)
         frame.hasTracer = tracerPoints(state, frame.tracerFrom, frame.tracerTo, frame.tracer);
+
+    if (frame.headWorld)
+        projectHead(state, frame);
 
     return frame.visible;
 }
@@ -209,6 +223,15 @@ static void geometry(uintptr_t character, rig::Type type, const visual::State& s
             else
                 out.corners[i] = {NAN, NAN};
         }
+    }
+
+    auto head = points.find("Head");
+    if (head != points.end()) {
+        const auto& size = head->second.size;
+        out.head3 = head->second.pos;
+        out.headSize3 = std::min({size.x, size.y, size.z}) * 0.5f;
+        out.headWorld = true;
+        projectHead(state, out);
     }
 
     auto line = [&](visual::Vec3 a, visual::Vec3 b) {
@@ -387,7 +410,7 @@ static Frame frame(uintptr_t inst, uintptr_t character, const visual::State& sta
         return out;
     }
 
-    if (cfg.style == "3D_Box" || config::current().boolean("esp", "skeleton"))
+    if (cfg.style == "3D_Box" || config::current().boolean("esp", "skeleton") || config::current().boolean("esp", "head_dot"))
         geometry(character, rigType, state, out);
 
     out.visible = true;
