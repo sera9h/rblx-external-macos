@@ -1,4 +1,5 @@
 <div align="center">
+  <img src=".github/logo.png" width="128" alt="Seraph logo" />
   <h1>Seraph</h1>
   <p>
     <strong>Roblox macOS External</strong><br>
