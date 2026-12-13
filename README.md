@@ -2,7 +2,7 @@
   <h1>Seraph</h1>
   <p>
     <strong>Roblox macOS External</strong><br>
-    ARM64 & X86_64 - version-b1d67a8b6a484cff<br>
+    ARM64 & X86_64 - version-9dfb6a41b3924b16<br>
     by <a href="https://github.com/sera9h">@sera9h</a>
   </p>
 </div>
@@ -30,8 +30,11 @@
 
 Requirements: macOS, Xcode command line tools, CMake, Node.js and Rust.
 
+Clone with git (a ZIP download won't build: the dependencies are git submodules):
+
 ```bash
-cd frontend
+git clone https://github.com/sera9h/rblx-external-macos.git
+cd rblx-external-macos/frontend
 npm install
 npx tauri build --bundles app
 ```
@@ -41,6 +44,9 @@ The app is written to `frontend/src-tauri/target/release/bundle/macos/Seraph.app
 Then, from the repo root, run `./codesign.sh` once so Seraph can read Roblox (Roblox must be closed; it is re-signed).
 
 On first launch, allow Seraph in **System Settings → Privacy & Security** (Accessibility and Input Monitoring).
+
+> [!IMPORTANT]
+> The offsets in `backend/src/update` match Roblox **version-9dfb6a41b3924b16**. After a Roblox update, dump new offsets (see below) and rebuild, or the ESP and aimbot won't work.
 
 ## Dumping offsets
 
