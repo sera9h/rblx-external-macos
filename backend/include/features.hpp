@@ -425,6 +425,7 @@ int run(bool background = false);
 namespace wallcheck {
 
 bool visible(const visual::Vec3& origin, const visual::Vec3& target);
+bool ready();
 int run(bool background = false);
 
 }

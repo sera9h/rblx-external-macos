@@ -457,6 +457,38 @@ static bool inRange(uptr inst, const visual::Vec3& pos, float maxDist) {
     return x * x + y * y + z * z <= maxDist * maxDist;
 }
 
+// visible check: green when the camera sees the head or the root part, red behind walls.
+// the result is cached for a short moment per character (ray tests against every wall)
+namespace {
+struct Seen {
+    bool visible;
+    std::chrono::steady_clock::time_point at;
+};
+thread_local std::unordered_map<uptr, Seen> seen;
+}
+
+static void visibilityColor(uptr character, const visual::Vec3& eye, Frame& frame, std::chrono::steady_clock::time_point now) {
+    bool visible = false;
+    auto it = seen.find(character);
+    if (it != seen.end() && now - it->second.at < std::chrono::milliseconds(80)) {
+        visible = it->second.visible;
+    } else {
+        for (const char* name : {"Head", "HumanoidRootPart"}) {
+            basepart::Data part{};
+            if (basepart::read(instance::findFirstChild(character, name), part) && std::isfinite(part.pos.x) && wallcheck::visible(eye, part.pos)) {
+                visible = true;
+                break;
+            }
+        }
+        if (seen.size() > 512)
+            seen.clear();
+        seen[character] = {visible, now};
+    }
+    static constexpr float green[3] = {0.20f, 0.86f, 0.38f};
+    static constexpr float red[3] = {0.96f, 0.26f, 0.26f};
+    std::copy(visible ? green : red, (visible ? green : red) + 3, frame.color);
+}
+
 // keep the last good frame briefly when a read fails (same character, still alive)
 namespace {
 struct Held {
@@ -520,6 +552,10 @@ std::vector<Frame> frames(uptr base) {
     if (maxDist > 0 && !gotPos)
         return out;
 
+    visual::Vec3 eye{};
+    bool visibleCheck = config::current().boolean("esp", "visible_check") && wallcheck::ready() && memory::valid(lp.cam) &&
+                        memory::read(lp.cam + Offsets::Camera::CFrame + 9 * sizeof(float), &eye, sizeof(eye)) && std::isfinite(eye.x);
+
     for (auto player : players) {
         if (checks::skip(player, local, config::current().whitelist.esp, friendcheck))
             continue;
@@ -535,6 +571,8 @@ std::vector<Frame> frames(uptr base) {
             continue;
 
         auto frame = playerFrame(player, state);
+        if (visibleCheck && frame.visible)
+            visibilityColor(inst, eye, frame, now);
         if (keep(player, frame, now)) {
             instances.push_back(player);
             out.push_back(std::move(frame));
@@ -547,6 +585,8 @@ std::vector<Frame> frames(uptr base) {
                 continue;
 
             auto current = frame(model.inst, model.inst, state);
+            if (visibleCheck && current.visible)
+                visibilityColor(model.inst, eye, current, now);
             if (keep(model.inst, current, now)) {
                 instances.push_back(model.inst);
                 out.push_back(std::move(current));

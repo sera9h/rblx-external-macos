@@ -38,6 +38,7 @@
         "box": true,
         "skeleton": false,
         "head_dot": false,
+        "visible_check": false, // green when visible, red behind walls
         "tracers": false,
         "toggle": "F1",
         "stabilizer": true,

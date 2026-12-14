@@ -443,6 +443,7 @@ Data parse(const std::string& text) {
             if (!esp[@"box"]) esp[@"box"] = @YES;
             if (!esp[@"skeleton"]) esp[@"skeleton"] = @NO;
             if (!esp[@"head_dot"]) esp[@"head_dot"] = @NO;
+            if (!esp[@"visible_check"]) esp[@"visible_check"] = @NO;
             if (!esp[@"tracers"]) esp[@"tracers"] = @NO;
             id oldMode = esp[@"mode"];
             if (!esp[@"style"]) esp[@"style"] = [oldMode isEqualToString:@"Engine_Chams"] ? @"Engine_Chams" : @"2D_Box";

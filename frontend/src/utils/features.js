@@ -132,6 +132,7 @@ export const features = {
                             { id: "espBox", label: "box", on: true, api: ["esp", "box"] },
                             { id: "espSkeleton", label: "skeleton", api: ["esp", "skeleton"] },
                             { id: "espHeadDot", label: "head dot", api: ["esp", "head_dot"] },
+                            { id: "espVisibleCheck", label: "visible check", api: ["esp", "visible_check"] },
                             { id: "espStabilizer", label: "stabilizer", api: ["esp", "stabilizer"] },
                             { id: "espSmoothing", label: "smoothing", api: ["esp", "smoothing"] },
                             { id: "espHealthBars", label: "health bars", api: ["esp", "health_bar"] },

@@ -94,7 +94,7 @@ static ScenePair parts(bool wallsOn, bool radarOn) {
     std::unordered_set<uintptr_t> seen;
     for (auto player : gov::players())
         characters.insert(gov::character(player));
-    if (config::current().triggerbot.humanoids || config::current().aimbot.humanoids) {
+    if (config::current().triggerbot.humanoids || config::current().aimbot.humanoids || config::current().esp.humanoids) {
         for (const auto& model : humanoids::models())
             characters.insert(model.inst);
     }
@@ -156,6 +156,13 @@ static bool hit(const basepart::Data& part, const visual::Vec3& origin, const vi
     return near > 0.05f && near < distance;
 }
 
+// walls loaded at least once (visible() says false until then)
+bool ready() {
+    auto* client = api::current();
+    std::lock_guard hold(client->wall);
+    return client->walls != nullptr;
+}
+
 bool visible(const visual::Vec3& origin, const visual::Vec3& target) {
     Scene parts;
     {
@@ -187,7 +194,8 @@ int run(bool) {
         const auto& aim = config::current().aimbot;
         const auto& radar = config::current().radar;
         bool checking = features::on(features::Name::Aimbot) && (aim.wallcheck || aimbot::silent());
-        bool wallsOn = features::on(features::Name::Triggerbot) || checking;
+        bool espCheck = features::on(features::Name::Esp) && config::current().boolean("esp", "visible_check");
+        bool wallsOn = features::on(features::Name::Triggerbot) || checking || espCheck;
         bool radarOn = radar.enabled && radar.buildings;
         if (!ready || (!wallsOn && !radarOn)) {
             auto* client = api::current();
