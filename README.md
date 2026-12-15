@@ -21,11 +21,41 @@
 
 ## Features
 
-- **ESP**: boxes, skeletons and tracers, reprojected every frame so they stay on the player
-- **Aimbot**: camera or mouse mode, smoothness slider, always-on or lock-on, team / friend / alive / wall checks, whitelist
-- **Custom trigger key**: any keyboard key or mouse button, thumb buttons (Mouse 4 / Mouse 5) included
-- **Triggerbot** and **hitbox expander**
-- **macOS-style dark UI**: open and close it with **Right Shift** or the **S** button
+### Combat
+- **Aimbot**: camera, mouse or silent mode (plus silent grab in Fling Things and People)
+  - target part: head, torso, arms, legs or random
+  - closest to the mouse, the player, or hybrid
+  - smoothness slider, always on, lock on
+  - custom trigger key: any keyboard key or mouse button, thumb buttons (Mouse 4 / Mouse 5) included
+  - team, friend, alive and wall checks, NPC (humanoid) targets, whitelist
+- **Triggerbot**: delay, random delay and random reaction ranges, team / friend / alive / wall checks, NPC targets
+- **Hitbox expander**: adjustable size, friend / local player / team filters, NPC targets, whitelist
+- **Universal whitelist**: players ignored by every feature
+
+### Visual
+- **ESP**: toggle box, skeleton and head dot separately, or all together
+  - box style in the config file: 2D, 3D or corners
+  - visible check: green when visible, red behind walls
+  - health bars, health label, name tags
+  - stabilizer and smoothing so boxes stay on the player
+  - distance limit, friend check, local player / team, NPCs, whitelist
+- **FOV circle**: radius, thickness, color, fill and fill transparency
+- **Camera**: field of view, freecam (with speed), spectate a player, unlocked zoom
+- **World**: fullbright, no fog
+
+### Player
+- **Speed**: walkspeed or velocity speed
+- **Jump**: jump height or jump power, infinite jump
+- **Movement**: fly (speed and hover), click TP, noclip
+- **Gravity**: custom gravity
+
+### Tools
+- **Player list** and **game explorer** (browse the game's instances)
+- **Config**: saved automatically, show, import or restore defaults
+
+### Interface
+- macOS-style dark UI, opened and closed with **Right Shift** or the **S** button
+- Search across every feature
 
 ## Building
 
