@@ -16,7 +16,7 @@ bool mouseMode(uptr base, uptr& target) {
     if (!pick(target, state, center, point))
         return false;
 
-    point = filterAim(target, point);
+    point = filterAim(target, point, predictionLead(point));
     visual::Vec2 screen{};
     if (!visual::project(state, point, screen))
         return false;

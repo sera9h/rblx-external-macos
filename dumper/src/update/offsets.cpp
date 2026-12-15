@@ -183,7 +183,7 @@ static std::string intro() {
     replace(text, "Total Dumped Offsets: 0", "Total Dumped Offsets: " + std::to_string(fields.size()));
     replace(text, "00:00 m/d/y (CDT)", dumpedAt.str());
     replace(text, "0.00s", elapsed.str());
-    return text;
+    return text + "\n// roblox-app-version: " + appVersion() + "\n";
 }
 
 void add(const std::string& field, intptr_t value) {

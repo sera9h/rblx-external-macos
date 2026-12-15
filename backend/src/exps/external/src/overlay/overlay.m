@@ -25,6 +25,7 @@ void radarMouseDragged(CGFloat dx, CGFloat dy);
 void radarMouseUp(void);
 bool useRbx(void* rbx);
 bool rbxOverlayVisible(void* rbx);
+bool streamerMode(void);
 pid_t rbxPid(void);
 uintptr_t rbxBase(void);
 
@@ -282,6 +283,11 @@ int start(void* rbx) {
 
         Ticker* ticker = [Ticker new];
         ticker.block = ^{
+            // streamer mode: keep the overlay out of screen recordings and screenshots
+            NSWindowSharingType sharing = streamerMode() ? NSWindowSharingNone : NSWindowSharingReadOnly;
+            if (panel.sharingType != sharing)
+                panel.sharingType = sharing;
+
             os_unfair_lock_lock(&shared->lock);
             Shared state = *shared;
             shared->needsOrder = false;

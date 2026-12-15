@@ -26,6 +26,7 @@
   - target part: head, torso, arms, legs or random
   - closest to the mouse, the player, or hybrid
   - smoothness slider, always on, lock on
+  - prediction: leads moving targets using bullet speed and ping (camera and mouse modes)
   - custom trigger key: any keyboard key or mouse button, thumb buttons (Mouse 4 / Mouse 5) included
   - team, friend, alive and wall checks, NPC (humanoid) targets, whitelist
 - **Triggerbot**: delay, random delay and random reaction ranges, team / friend / alive / wall checks, NPC targets
@@ -52,10 +53,13 @@
 ### Tools
 - **Player list** and **game explorer** (browse the game's instances)
 - **Config**: saved automatically, show, import or restore defaults
+- **Version check**: warns when Roblox updates and the offsets need a new dump
+- **Update check**: tells you when a newer build is on GitHub, with an in-app list of recent changes
 
 ### Interface
 - macOS-style dark UI, opened and closed with **Right Shift** or the **S** button
 - Search across every feature
+- **Streamer mode**: hides the menu and the overlay from screen recordings and screen sharing
 
 ## Building
 

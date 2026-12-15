@@ -13,7 +13,7 @@ bool cameraMode(uptr base, uptr& target) {
     if (!pick(target, state, center, point))
         return false;
 
-    point = filterAim(target, point);
+    point = filterAim(target, point, predictionLead(point));
     return input::focused() && camera::aim(localplayer::get().cam, point, smoothStep());
 }
 

@@ -214,6 +214,9 @@ export const features = {
                             { id: "aimbotAlwaysOn", label: "always on", api: ["aimbot", "always_on"] },
                             { id: "aimbotLockOn", label: "lock on", on: true, api: ["aimbot", "lock_on"] },
                             { kind: "slider", id: "aimbotSmoothness", label: "smoothness", min: 0, max: 100, step: 1, value: 0, unit: "%", api: ["aimbot", "smoothness"] },
+                            { id: "aimbotPrediction", label: "prediction", api: ["aimbot", "prediction"] },
+                            { kind: "slider", id: "aimbotBulletSpeed", label: "bullet speed", min: 0, max: 5000, step: 50, value: 1000, unit: "studs/s", api: ["aimbot", "bullet_speed"] },
+                            { kind: "slider", id: "aimbotPredictionPing", label: "ping", min: 0, max: 300, step: 5, value: 0, unit: "ms", api: ["aimbot", "prediction_ping"] },
                             { id: "aimbotTeamcheck", label: "team check", api: ["aimbot", "teamcheck"] },
                             { id: "aimbotFriendcheck", label: "friend check", api: ["aimbot", "friendcheck"] },
                             { id: "aimbotAlivecheck", label: "alive check", api: ["aimbot", "alivecheck"] },
@@ -304,6 +307,14 @@ export const features = {
                     { kind: "action", id: "showConfig", label: "show config" },
                     { kind: "action", id: "importConfig", label: "import config" },
                     { kind: "action", id: "resetSettings", label: "restore defaults" },
+                    { kind: "action", id: "checkUpdate", label: "check for updates" },
+                    { kind: "action", id: "openGithub", label: "open github" },
+                ]),
+                group("privacyGroup", "privacy", [
+                    { id: "streamerMode", label: "Streamer Mode", api: "streamer" },
+                ]),
+                group("changelogGroup", "recent changes", [
+                    { kind: "changelog", id: "changelog", label: "latest from GitHub", count: 6 },
                 ]),
                 group("sInfoGroup", "info", [
                     { kind: "info", id: "sInfo", label: "more settings will be added later, themes, etc." },

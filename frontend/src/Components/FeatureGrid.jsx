@@ -11,6 +11,7 @@ import { Slider } from "./Slider";
 import { Switch } from "./Switch";
 import { TextField } from "./TextField";
 import { KeybindField } from "./KeybindField";
+import { recentCommits } from "../utils/update";
 
 const labelClass = "text-xs text-text-white";
 const mutedClass = "text-xs text-text-white/60";
@@ -250,6 +251,37 @@ function InfoSection({ section }) {
     );
 }
 
+function ChangelogSection({ section }) {
+    const [state, setState] = useState({ status: "loading", commits: [] });
+    useEffect(() => {
+        let alive = true;
+        recentCommits(section.count ?? 8)
+            .then((commits) => alive && setState({ status: "ok", commits }))
+            .catch(() => alive && setState({ status: "error", commits: [] }));
+        return () => {
+            alive = false;
+        };
+    }, [section.count]);
+
+    return (
+        <div className="flex min-w-0 flex-col gap-1.5">
+            <span className={labelClass}>{section.label}</span>
+            {state.status === "loading" && <span className={mutedClass}>loading…</span>}
+            {state.status === "error" && <span className={mutedClass}>couldn't reach GitHub</span>}
+            {state.status === "ok" &&
+                state.commits.map((commit) => (
+                    <div key={commit.sha} className="flex min-w-0 flex-col">
+                        <span className={`${labelClass} truncate`}>{commit.message}</span>
+                        <span className={mutedClass}>
+                            {commit.sha}
+                            {commit.date ? ` · ${new Date(commit.date).toLocaleDateString()}` : ""}
+                        </span>
+                    </div>
+                ))}
+        </div>
+    );
+}
+
 function AreaSection({ section }) {
     return (
         <div className="flex min-h-10 flex-1 flex-col gap-1.5">
@@ -294,6 +326,8 @@ function Section({ section, read, write, onAction, flag }) {
             return target(<ListSection section={section} read={read} write={write} />);
         case "info":
             return target(<InfoSection section={section} />);
+        case "changelog":
+            return target(<ChangelogSection section={section} />);
         case "area":
             return <AreaSection section={section} />;
         default:

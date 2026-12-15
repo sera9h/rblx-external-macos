@@ -8,6 +8,13 @@
 #include <chrono>
 #include <libproc.h>
 #include <limits>
+
+#ifndef OFFSETS_APP_VERSION_ARM
+#define OFFSETS_APP_VERSION_ARM ""
+#endif
+#ifndef OFFSETS_APP_VERSION_X86
+#define OFFSETS_APP_VERSION_X86 ""
+#endif
 #include <csignal>
 
 namespace api {
@@ -101,6 +108,28 @@ Client::Client(const config::Data& defaults) : settings(std::make_shared<config:
 
             bind(this);
             return gameRequest(method, path);
+        }
+
+        // version check: the running roblox app vs the version the offsets were dumped from
+        if (path == "version") {
+            if (method != "GET")
+                return {405, {}};
+            std::string roblox, offsets;
+            for (const auto& proc : robloxProcesses()) {
+                char exe[PROC_PIDPATHINFO_MAXSIZE]{};
+                if (proc_pidpath(proc.pid, exe, sizeof(exe)) <= 0)
+                    continue;
+                @autoreleasepool {
+                    NSString* app = [[[[NSString stringWithUTF8String:exe] stringByDeletingLastPathComponent] stringByDeletingLastPathComponent] stringByDeletingLastPathComponent];
+                    NSString* value = [[NSBundle bundleWithPath:app] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
+                    if ([value isKindOfClass:[NSString class]])
+                        roblox = value.UTF8String;
+                }
+                offsets = proc.arch == CPU_TYPE_X86_64 ? OFFSETS_APP_VERSION_X86 : OFFSETS_APP_VERSION_ARM;
+                break;
+            }
+            bool known = !roblox.empty() && !offsets.empty();
+            return {200, "{\"roblox\":\"" + roblox + "\",\"offsets\":\"" + offsets + "\",\"match\":" + (known ? (roblox == offsets ? "true" : "false") : "null") + "}"};
         }
 
         // keybind picker: next key / mouse button press within 2.5 s

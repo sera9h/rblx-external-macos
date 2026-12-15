@@ -81,6 +81,16 @@ target_compile_options(backend PRIVATE
 target_compile_definitions(backend PRIVATE NMC "CONFIG_PATH=\"${CMAKE_CURRENT_SOURCE_DIR}/config.jsonc\"" "FONTS=\"${CMAKE_CURRENT_SOURCE_DIR}/../frontend/src/assets/fonts\"")
 target_link_libraries(backend PRIVATE execution ${coreText} ${quartzCore})
 
+# roblox app version the offsets were dumped from, for the version check
+foreach(arch arm x86)
+    set(header ${CMAKE_CURRENT_SOURCE_DIR}/src/update/offsets-${arch}.hpp)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${header})
+    file(STRINGS ${header} line REGEX "roblox-app-version: [0-9.]+")
+    string(REGEX MATCH "[0-9]+(\\.[0-9]+)+" version "${line}")
+    string(TOUPPER ${arch} upper)
+    target_compile_definitions(backend PRIVATE "OFFSETS_APP_VERSION_${upper}=\"${version}\"")
+endforeach()
+
 set_source_files_properties(src/remote/arm64/capture.cpp PROPERTIES
     COMPILE_OPTIONS "-fno-builtin;-fno-stack-protector;-fno-exceptions;-fno-rtti;-fno-jump-tables;-Os"
 )

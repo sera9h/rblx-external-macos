@@ -2,8 +2,23 @@
 #include "dm.hpp"
 #include <cctype>
 #include <dispatch/dispatch.h>
+#include <libproc.h>
 
 namespace dump {
+
+// version of the Roblox app being dumped (CFBundleShortVersionString, e.g. 0.750.0.7502041).
+// seraph compares it with the running client to warn when the offsets are out of date
+std::string appVersion() {
+    @autoreleasepool {
+        char path[PROC_PIDPATHINFO_MAXSIZE]{};
+        if (proc_pidpath(memory::pid, path, sizeof(path)) <= 0)
+            return "";
+        NSString* exe = [NSString stringWithUTF8String:path];
+        NSString* app = [[[exe stringByDeletingLastPathComponent] stringByDeletingLastPathComponent] stringByDeletingLastPathComponent];
+        NSString* value = [[NSBundle bundleWithPath:app] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
+        return [value isKindOfClass:[NSString class]] ? std::string(value.UTF8String) : "";
+    }
+}
 
 std::string version() {
     @autoreleasepool {

@@ -21,6 +21,8 @@ ___________________________________________
 https://discord.gg/urJGFzdA3s
 */
 
+// roblox-app-version: 0.750.0.7502041
+
 #pragma once
 
 #include <array>

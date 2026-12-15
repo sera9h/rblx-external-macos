@@ -608,10 +608,26 @@ fn update_external_config(
     field: String,
     value: serde_json::Value,
 ) -> Result<(), String> {
+    if group == "streamer" && field == "enabled" {
+        if let Some(window) = app_handle.get_webview_window("main") {
+            let _ = window.set_content_protected(value.as_bool().unwrap_or(false));
+        }
+    }
     let path = external_config_path(&app_handle).map_err(|error| error.to_string())?;
     let contents = fs::read_to_string(&path).map_err(|error| error.to_string())?;
     let updated = update_config_contents(&contents, &group, &field, value)?;
     write_config_file(&path, &updated).map_err(|error| error.to_string())
+}
+
+// streamer mode saved in the config: hides the menu from screen recordings
+fn streamer_enabled(app_handle: &tauri::AppHandle) -> bool {
+    let Ok(path) = external_config_path(app_handle) else { return false };
+    let Ok(contents) = fs::read_to_string(path) else { return false };
+    let Ok(json) = strip_jsonc_comments(&contents) else { return false };
+    serde_json::from_str::<serde_json::Value>(&json)
+        .ok()
+        .and_then(|config| config.get("streamer")?.get("enabled")?.as_bool())
+        .unwrap_or(false)
 }
 
 fn update_config_contents(
@@ -718,6 +734,7 @@ pub fn run() {
                 eprintln!("backend launch failed: {error}");
             }
             let window = setupApp.get_webview_window("main").unwrap();
+            let _ = window.set_content_protected(streamer_enabled(setupApp.handle()));
             let _ = app.set(setupApp.handle().clone());
             tray::setup(setupApp)?;
             #[cfg(target_os = "macos")]

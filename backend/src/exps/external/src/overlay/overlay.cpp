@@ -82,6 +82,10 @@ extern "C" bool useRbx(void* rbx) {
 extern "C" pid_t rbxPid() { return memory::machPid(); }
 extern "C" uintptr_t rbxBase() { return memory::base(); }
 
+extern "C" bool streamerMode() {
+    return config::current().boolean("streamer", "enabled");
+}
+
 extern "C" bool showOverlay() {
     auto* client = api::current();
     return client && client->overlayVisible;

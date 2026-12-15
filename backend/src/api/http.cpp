@@ -103,7 +103,7 @@ void Server::client(const httplib::Request& request, httplib::Response& response
         return;
     }
 
-    if (route && (feature == "bindcapture" || feature == "game" || feature == "remote" || feature == "players" || feature.rfind("players/", 0) == 0 || feature == "instances" || feature.rfind("instances/", 0) == 0)) {
+    if (route && (feature == "bindcapture" || feature == "version" || feature == "game" || feature == "remote" || feature == "players" || feature.rfind("players/", 0) == 0 || feature == "instances" || feature.rfind("instances/", 0) == 0)) {
         auto result = route(request.method, feature, request.body);
         response.status = result.first;
 

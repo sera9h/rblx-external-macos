@@ -102,6 +102,8 @@ export const listPlayers = () => request("GET", "players");
 
 export const captureBinding = () => request("GET", "bindcapture");
 
+export const checkVersion = () => request("GET", "version");
+
 export const getInstances = (path = "instances") => request("GET", path.replace(/^\/+/, ""));
 
 export async function importConfig(contents) {

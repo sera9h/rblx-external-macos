@@ -53,6 +53,10 @@
         "distance_limit_max": 0, // if it's 0 then it will be unlimited (in studs btw)
     },
 
+    "streamer": {
+        "enabled": false // hide the menu and the overlay from screen recordings and screenshots
+    },
+
     "aimbot": {
         "enabled": false,
         "toggle": "F2",
@@ -63,6 +67,9 @@
         "closest_to": "Mouse", // "Mouse", "Player", "Hybrid"
         "lock_on": true,
         "smoothness": 0, // 0 = instant snap, 100 = very slow glide (camera and mouse modes)
+        "prediction": false, // aim where the target will be when the bullet arrives
+        "bullet_speed": 1000, // studs/s, 0 = instant (hitscan)
+        "prediction_ping": 0, // ms of extra lead for your ping
         "teamcheck": true,
         "friendcheck": false,
         "alivecheck": true,

@@ -10,7 +10,7 @@ namespace aimbot {
 // 0 = snap, 50 ~ 0.1 s, 100 ~ 0.4 s
 // aim point filter: removes jitter and leads by the target's velocity
 // resets on target change or teleport
-inline visual::Vec3 filterAim(uintptr_t target, const visual::Vec3& raw) {
+inline visual::Vec3 filterAim(uintptr_t target, const visual::Vec3& raw, float lead = 0.0f) {
     using clock = std::chrono::steady_clock;
     struct State {
         uintptr_t target = 0;
@@ -65,8 +65,28 @@ inline visual::Vec3 filterAim(uintptr_t target, const visual::Vec3& raw) {
     f.pos.y += (raw.y - f.pos.y) * k;
     f.pos.z += (raw.z - f.pos.z) * k;
 
-    // lead by the filter delay
-    return {f.pos.x + f.vel.x * positionTau, f.pos.y + f.vel.y * positionTau, f.pos.z + f.vel.z * positionTau};
+    // lead by the filter delay, plus the prediction time
+    float ahead = positionTau + lead;
+    return {f.pos.x + f.vel.x * ahead, f.pos.y + f.vel.y * ahead, f.pos.z + f.vel.z * ahead};
+}
+
+// prediction: seconds until the bullet reaches the target (travel time + ping)
+inline float predictionLead(const visual::Vec3& point) {
+    const auto& cfg = config::current();
+    if (!cfg.boolean("aimbot", "prediction"))
+        return 0.0f;
+
+    float lead = std::max(cfg.number("aimbot", "prediction_ping"), 0.0f) / 1000.0f;
+    float speed = cfg.number("aimbot", "bullet_speed");
+    visual::Vec3 eye{};
+    auto cam = localplayer::get().cam;
+    if (speed > 0.0f && memory::valid(cam) && memory::read(cam + Offsets::Camera::CFrame + 9 * sizeof(float), &eye, sizeof(eye))) {
+        float dx = point.x - eye.x, dy = point.y - eye.y, dz = point.z - eye.z;
+        float distance = std::sqrt(dx * dx + dy * dy + dz * dz);
+        if (std::isfinite(distance))
+            lead += distance / speed;
+    }
+    return std::clamp(lead, 0.0f, 1.0f);
 }
 
 inline float smoothStep() {

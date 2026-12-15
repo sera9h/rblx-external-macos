@@ -3,14 +3,15 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { openPath } from "@tauri-apps/plugin-opener";
+import { openPath, openUrl } from "@tauri-apps/plugin-opener";
 import { enableClickThrough } from "./utils/clickThrough";
 import { Sidebar, Tab, Search, Explorer, Notifications } from "./Components";
 import { externalTabs } from "./utils/tabs";
 import { allTabs, initialTabState, isOpenInGroup, tabReducer, visibleOpenIds } from "./utils/tabState";
 import { searchIndex } from "./utils/searchIndex";
-import { bindings, importConfig, readAll, resetAll, send, subscribe } from "./utils/backend";
+import { bindings, checkVersion, importConfig, readAll, resetAll, send, subscribe } from "./utils/backend";
 import { notify } from "./utils/notifications";
+import { checkForUpdate, repoUrl } from "./utils/update";
 import "./App.css";
 
 const same = (a, b) =>
@@ -54,6 +55,44 @@ function App() {
   }, []);
 
   useEffect(() => subscribe(applySnapshot), [applySnapshot]);
+
+  // version check: warn once per roblox version when the offsets were dumped from another one
+  useEffect(() => {
+    let warned = "";
+    const check = async () => {
+      try {
+        const { roblox, offsets, match } = await checkVersion();
+        if (match === false && roblox !== warned) {
+          warned = roblox;
+          notify({
+            title: "roblox version changed",
+            message: `Roblox is ${roblox} but the offsets are for ${offsets}. Dump new offsets and rebuild, or ESP and aimbot may not work.`,
+            error: "offsets out of date",
+            duration: 12000,
+          });
+        }
+      } catch {
+        // backend not ready yet
+      }
+    };
+    check();
+    const timer = setInterval(check, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // update check: once at startup, tell the user when github has a newer build
+  useEffect(() => {
+    checkForUpdate()
+      .then(({ behind }) => {
+        if (behind)
+          notify({
+            title: "update available",
+            message: "A newer build of Seraph is on GitHub. Open the repo to download and rebuild it.",
+            duration: 10000,
+          });
+      })
+      .catch(() => {});
+  }, []);
 
   const handleConfigFile = async (event) => {
     const file = event.currentTarget.files?.[0];
@@ -99,6 +138,27 @@ function App() {
     }
     if (id === "importConfig") {
       configPicker.current?.click();
+      return;
+    }
+    if (id === "openGithub") {
+      try {
+        await openUrl(repoUrl);
+      } catch (error) {
+        notify({ title: "could not open GitHub", message: error instanceof Error ? error.message : String(error), error });
+      }
+      return;
+    }
+    if (id === "checkUpdate") {
+      try {
+        const { behind } = await checkForUpdate();
+        notify(
+          behind
+            ? { title: "update available", message: "A newer build of Seraph is on GitHub. Open the repo to download and rebuild it.", duration: 10000 }
+            : { title: "up to date", message: "You are on the latest build of Seraph." }
+        );
+      } catch (error) {
+        notify({ title: "update check failed", message: error instanceof Error ? error.message : String(error), error });
+      }
       return;
     }
     if (id !== "resetSettings") return;

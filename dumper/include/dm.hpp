@@ -350,6 +350,7 @@ extern int height;
 extern std::chrono::steady_clock::time_point started;
 
 std::string version();
+std::string appVersion();
 [[noreturn]] void couldntFind();
 [[noreturn]] void x86Unsupported();
 uptr property(const std::string& name, const std::string& owner = {});
