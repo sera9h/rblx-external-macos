@@ -140,8 +140,13 @@ function SwitchSection({ section: base, read, write, flag }) {
     const on = read(section);
     return (
         <div className="flex shrink-0 flex-col">
-            <div data-feature={base.id} className="feature-target w-fit max-w-full">
-                <Switch label={section.label} checked={on} onChange={(next) => write(section, next)} />
+            <div className="flex min-w-0 items-center justify-between gap-2">
+                <div data-feature={base.id} className="feature-target w-fit min-w-0 max-w-full">
+                    <Switch label={section.label} checked={on} onChange={(next) => write(section, next)} />
+                </div>
+                {section.hotkey && (
+                    <KeybindField compact label={`${section.label} toggle key`} value={read(section.hotkey)} onChange={(next) => write(section.hotkey, next)} />
+                )}
             </div>
             {section.children && (
                 <SubSwitches open={on}>

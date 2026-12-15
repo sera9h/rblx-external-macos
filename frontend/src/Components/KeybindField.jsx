@@ -17,7 +17,7 @@ const names = {
 
 const labels = { "Mouse 4": "Mouse 4 (thumb)", "Mouse 5": "Mouse 5 (thumb)" };
 
-export function KeybindField({ label, value, onChange }) {
+export function KeybindField({ label, value, onChange, compact = false }) {
     const [listening, setListening] = useState(false);
     const session = useRef(0);
 
@@ -50,6 +50,39 @@ export function KeybindField({ label, value, onChange }) {
     };
 
     const shown = value ? labels[value] ?? value : "none";
+
+    // compact: a small key chip beside a switch; empty shows a faint "+ key" so it stays optional
+    if (compact) {
+        return (
+            <div className="flex shrink-0 items-center gap-0.5 text-[0.6875rem]">
+                <button
+                    type="button"
+                    aria-label={label}
+                    title={value ? `${label}: ${shown}` : `${label} (optional)`}
+                    onClick={listen}
+                    className={`cursor-pointer rounded-md border px-1.5 py-0.5 text-center transition-colors ${
+                        listening
+                            ? "border-stroke-light bg-accent/20 text-text-white"
+                            : value
+                              ? "border-stroke bg-white/[0.06] text-text-white hover:bg-hover"
+                              : "border-transparent text-text-white/35 hover:bg-hover hover:text-text-white/70"
+                    }`}
+                >
+                    {listening ? "press…" : value ? shown : "+ key"}
+                </button>
+                {value && !listening && (
+                    <button
+                        type="button"
+                        aria-label={`Clear ${label}`}
+                        onClick={() => onChange?.("")}
+                        className="grid size-4 cursor-pointer place-items-center rounded text-text-white/40 hover:bg-hover hover:text-text-white"
+                    >
+                        ×
+                    </button>
+                )}
+            </div>
+        );
+    }
 
     return (
         <div className="flex w-full min-w-0 items-center justify-between gap-2 text-xs text-text-white">

@@ -6,7 +6,7 @@ const basePort = 6760;
 const portSpan = 16;
 
 const flatten = (sections) =>
-    sections.flatMap((section) => [section, ...(section.alt ? [section.alt] : []), ...flatten(section.sections ?? section.children ?? [])]);
+    sections.flatMap((section) => [section, ...(section.alt ? [section.alt] : []), ...(section.hotkey ? [section.hotkey] : []), ...(section.alt?.hotkey ? [section.alt.hotkey] : []), ...flatten(section.sections ?? section.children ?? [])]);
 
 export const bindings = {};
 for (const [featureId, feature] of Object.entries(features)) {

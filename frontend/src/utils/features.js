@@ -323,3 +323,31 @@ export const features = {
         ],
     },
 };
+
+// optional toggle key on each feature switch: pressing it in game turns the feature on or off.
+// the backend already reads the "toggle" field of these groups; an empty key means none.
+const toggleable = new Set([
+    "esp", "aimbot", "fovcircle", "triggerbot", "fly", "walkspeed", "jumppower", "jumpheight", "velocityspeed",
+    "freecam", "infjump", "gravity", "fullbright", "fov", "nofog", "unlockedcamerazoom", "spectate", "clicktp",
+    "hitboxexpander", "noclip",
+]);
+
+const addHotkey = (item) => {
+    if (!item || item.kind || typeof item.api !== "string" || !toggleable.has(item.api)) return;
+    item.hotkey = { kind: "keybind", id: `${item.id}Hotkey`, label: "toggle key", value: "", api: [item.api, "toggle"] };
+};
+
+const walk = (sections) => {
+    for (const section of sections ?? []) {
+        if (!section) continue;
+        if (section.kind === "group") {
+            walk(section.sections);
+            continue;
+        }
+        addHotkey(section);
+        // the alt version (e.g. JumpPower) gets its own key; it replaces the base one when swapped in
+        if (section.alt && !section.kind) addHotkey(section.alt);
+    }
+};
+
+for (const feature of Object.values(features)) walk(feature.columns.flat());

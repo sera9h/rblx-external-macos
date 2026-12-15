@@ -59,6 +59,7 @@
 ### Interface
 - macOS-style dark UI, opened and closed with **Right Shift** or the **S** button
 - Search across every feature
+- **Toggle keys**: give any feature an optional key (keyboard or mouse button) to turn it on or off in game, or clear it
 - **Streamer mode**: hides the menu and the overlay from screen recordings and screen sharing
 
 ## Building
