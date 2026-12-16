@@ -41,12 +41,12 @@
         "visible_check": false, // green when visible, red behind walls
         "tracers": false,
         "toggle": "F1",
-        "stabilizer": true,
-        "smoothing": true,
+        "stabilizer": true, // always on, ignored
+        "smoothing": true, // always on, ignored
         "friendcheck": false,
         "allow_localplayer": false,
         "allow_localplayer_team": false,
-        "humanoids": false,
+        "humanoids": true,
         "bots": false, // also show npcs without a humanoid (bots)
         "player_name": true,
         "health_label": true,

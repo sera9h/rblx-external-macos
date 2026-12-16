@@ -250,8 +250,9 @@ void Data::read() {
     esp.enabled = boolean("esp", "enabled");
     esp.style = text("esp", "style");
     esp.toggle = binding("esp", "toggle");
-    esp.stabilizer = boolean("esp", "stabilizer");
-    esp.smoothing = boolean("esp", "smoothing");
+    // always on: no longer an option (the keys stay in the file so older configs still load)
+    esp.stabilizer = true;
+    esp.smoothing = true;
     esp.friendcheck = boolean("esp", "friendcheck");
     esp.allowLocalplayer = boolean("esp", "allow_localplayer");
     esp.allowLocalplayerTeam = boolean("esp", "allow_localplayer_team");
