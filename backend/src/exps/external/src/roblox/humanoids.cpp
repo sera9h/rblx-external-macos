@@ -34,6 +34,7 @@ static void scan(api::Client* client) {
         std::unordered_set<uptr> seen;
         auto players = playerModels();
         size_t count = 0;
+        bool bots = config::current().boolean("esp", "bots");
 
         while (!pending.empty()) {
             auto inst = pending.back();
@@ -51,8 +52,21 @@ static void scan(api::Client* client) {
                     }
                 }
                 auto type = rig::type(humanoid);
-                if (type != rig::Type::Unknown)
+                if (type != rig::Type::Unknown) {
                     found.push_back({inst, humanoid, type});
+                } else if (!humanoid && bots) {
+                    // bot without a humanoid: needs a head, a root part and a torso to count as a character
+                    bool head = false, root = false, r6 = false, r15 = false;
+                    for (auto child : children) {
+                        auto name = instance::name(child);
+                        head = head || name == "Head";
+                        root = root || name == "HumanoidRootPart";
+                        r6 = r6 || name == "Torso";
+                        r15 = r15 || name == "UpperTorso";
+                    }
+                    if (head && root && (r6 || r15))
+                        found.push_back({inst, 0, r15 ? rig::Type::R15 : rig::Type::R6});
+                }
             }
 
             pending.insert(pending.end(), children.begin(), children.end());
@@ -74,12 +88,25 @@ static void scan(api::Client* client) {
     }
 }
 
-std::vector<Model> models() {
+static std::vector<Model> saved(bool withHumanoid) {
     auto client = api::current();
     auto* cache = &client->npcs;
     std::call_once(cache->once, [client] { std::thread(scan, client).detach(); });
     std::lock_guard hold(cache->lock);
-    return cache->saved;
+    std::vector<Model> out;
+    for (const auto& model : cache->saved) {
+        if ((model.humanoid != 0) == withHumanoid)
+            out.push_back(model);
+    }
+    return out;
+}
+
+std::vector<Model> models() {
+    return saved(true);
+}
+
+std::vector<Model> bots() {
+    return saved(false);
 }
 
 }

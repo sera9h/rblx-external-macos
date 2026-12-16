@@ -144,6 +144,7 @@ export const features = {
                             { id: "espLocalPlayer", label: "local player", api: ["esp", "allow_localplayer"] },
                             { id: "espLocalTeam", label: "local team", api: ["esp", "allow_localplayer_team"] },
                             { id: "espHumanoids", label: "humanoids", api: ["esp", "humanoids"] },
+                            { id: "espBots", label: "bots (no humanoid)", api: ["esp", "bots"] },
                             { kind: "list", id: "espWhitelist", label: "whitelist", placeholder: "add name...", api: ["whitelist", "esp"] },
                         ],
                     },

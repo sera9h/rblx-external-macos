@@ -42,6 +42,7 @@
   - health bars, health label, name tags
   - stabilizer and smoothing so boxes stay on the player
   - distance limit, friend check, local player / team, NPCs, whitelist
+  - bots: also shows NPCs without a humanoid (found by their head, root part and torso)
 - **FOV circle**: radius, thickness, color, fill and fill transparency
 - **Camera**: field of view, freecam (with speed), spectate a player, unlocked zoom
 - **World**: fullbright, no fog

@@ -356,10 +356,7 @@ static Frame frame(uintptr_t inst, uintptr_t character, const visual::State& sta
     }
 
     auto humanoid = gov::humanoid(character);
-    if (!memory::valid(humanoid))
-        return out;
-
-    auto rigType = rig::type(humanoid);
+    auto rigType = rig::infer(character, memory::valid(humanoid) ? humanoid : 0);
     if (rigType == rig::Type::Unknown)
         return out;
 
@@ -369,8 +366,11 @@ static Frame frame(uintptr_t inst, uintptr_t character, const visual::State& sta
 
     const auto& cfg = config::current().esp;
 
-    if (!memory::read(humanoid + Offsets::Humanoid::Health, &out.health, sizeof(out.health)) || !memory::read(humanoid + Offsets::Humanoid::MaxHealth, &out.maxHealth, sizeof(out.maxHealth)) || !std::isfinite(out.health) || !std::isfinite(out.maxHealth))
+    if (!memory::valid(humanoid)) {
+        out.health = out.maxHealth = 100.0f; // bot without a humanoid: no health to read
+    } else if (!memory::read(humanoid + Offsets::Humanoid::Health, &out.health, sizeof(out.health)) || !memory::read(humanoid + Offsets::Humanoid::MaxHealth, &out.maxHealth, sizeof(out.maxHealth)) || !std::isfinite(out.health) || !std::isfinite(out.maxHealth)) {
         return out;
+    }
     if (out.health <= 0 || out.maxHealth <= 0) {
         out.gone = true;
         return out;
@@ -579,8 +579,15 @@ std::vector<Frame> frames(uptr base) {
         }
     }
 
-    if (humanoidsOn) {
-        for (const auto& model : humanoids::models()) {
+    std::vector<humanoids::Model> npcs;
+    if (humanoidsOn)
+        npcs = humanoids::models();
+    if (config::current().boolean("esp", "bots")) {
+        auto bots = humanoids::bots();
+        npcs.insert(npcs.end(), bots.begin(), bots.end());
+    }
+    {
+        for (const auto& model : npcs) {
             if (!inRange(model.inst, pos, maxDist))
                 continue;
 

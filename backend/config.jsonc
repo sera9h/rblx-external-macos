@@ -47,6 +47,7 @@
         "allow_localplayer": false,
         "allow_localplayer_team": false,
         "humanoids": false,
+        "bots": false, // also show npcs without a humanoid (bots)
         "player_name": true,
         "health_label": true,
         "health_bar": true,

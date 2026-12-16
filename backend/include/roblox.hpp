@@ -95,6 +95,7 @@ enum class Type : int32_t {
 };
 
 Type type(uptr humanoid);
+Type infer(uptr model, uptr humanoid); // from the humanoid, or from the body parts when there is none
 bool bodyPart(const std::string& name, Type type);
 const char* part(const std::string& name, Type type);
 const char* const* chain(int index);
@@ -117,7 +118,8 @@ struct Cache {
     std::once_flag once;
 };
 
-std::vector<Model> models();
+std::vector<Model> models(); // npcs with a humanoid (used by every feature)
+std::vector<Model> bots();   // npcs without a humanoid, found only while esp "bots" is on
 
 }
 
