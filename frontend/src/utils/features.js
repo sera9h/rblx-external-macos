@@ -14,6 +14,7 @@ const aimParts = [
 const aimModes = [
     { value: "Camera", label: "camera" },
     { value: "Mouse", label: "mouse" },
+    { value: "Relative", label: "locked mouse" },
     { value: "Silent", label: "silent" },
     { value: "SilentGrab", label: "silent grab" },
 ];
@@ -210,6 +211,7 @@ export const features = {
                             { kind: "keybind", id: "aimbotTrigger", label: "trigger key", value: "Right Mouse", api: ["aimbot", "trigger"] },
                             { kind: "dropdown", id: "aimbotPart", label: "part", options: aimParts, value: "Head", api: ["aimbot", "part"] },
                             { kind: "dropdown", id: "aimbotMode", label: "mode", options: aimModes, value: "Camera", api: ["aimbot", "mode"] },
+                            { kind: "slider", id: "aimbotMouseSpeed", label: "locked mouse speed", min: 1, max: 200, step: 1, value: 50, unit: "%", api: ["aimbot", "mouse_speed"] },
                             { kind: "dropdown", id: "aimbotClosestTo", label: "closest to", options: aimTargets, value: "Mouse", api: ["aimbot", "closest_to"] },
                             { id: "aimbotAlwaysOn", label: "always on", api: ["aimbot", "always_on"] },
                             { id: "aimbotLockOn", label: "lock on", on: true, api: ["aimbot", "lock_on"] },

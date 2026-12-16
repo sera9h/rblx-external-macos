@@ -157,6 +157,51 @@ bool move(const visual::State& state, const visual::Vec2& point) {
     return focused() && CGWarpMouseCursorPosition(mouse) == kCGErrorSuccess;
 }
 
+// sends a mouse movement (deltas) to roblox instead of warping the cursor.
+// games with a locked mouse / custom camera only turn the view from these deltas.
+bool nudge(float dx, float dy) {
+    static thread_local float restX = 0.0f, restY = 0.0f;
+    if (!std::isfinite(dx) || !std::isfinite(dy) || !focused())
+        return false;
+
+    // keep the fractions so slow movements still add up
+    restX += dx;
+    restY += dy;
+    int x = static_cast<int>(std::lround(restX));
+    int y = static_cast<int>(std::lround(restY));
+    if (!x && !y)
+        return true;
+    restX -= x;
+    restY -= y;
+
+    // while a button is held the app expects drag events, not plain moves
+    CGEventType type = kCGEventMouseMoved;
+    CGMouseButton which = kCGMouseButtonLeft;
+    if (button(0)) {
+        type = kCGEventLeftMouseDragged;
+    } else if (button(1)) {
+        type = kCGEventRightMouseDragged;
+        which = kCGMouseButtonRight;
+    } else if (button(2) || button(3) || button(4)) {
+        type = kCGEventOtherMouseDragged;
+        which = kCGMouseButtonCenter;
+    }
+
+    CGEventRef probe = CGEventCreate(nullptr);
+    CGPoint at = probe ? CGEventGetLocation(probe) : CGPointZero;
+    if (probe)
+        CFRelease(probe);
+
+    CGEventRef event = CGEventCreateMouseEvent(nullptr, type, at, which);
+    if (!event)
+        return false;
+    CGEventSetIntegerValueField(event, kCGMouseEventDeltaX, x);
+    CGEventSetIntegerValueField(event, kCGMouseEventDeltaY, y);
+    CGEventPostToPid(memory::machPid(), event);
+    CFRelease(event);
+    return true;
+}
+
 bool pressed(int code) {
     if (code < 0 || code >= 128)
         return false;

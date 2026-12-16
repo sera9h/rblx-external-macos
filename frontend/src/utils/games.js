@@ -3,4 +3,5 @@
 export const games = [
     { id: "universal", name: "Universal", description: "Works in most Roblox games" },
     { id: "dropzone", name: "Dropzone", description: "Finds players in the Live folder" },
+    { id: "apocalypserising", name: "Apocalypse Rising", description: "ESP and aimbot on players and zombies" },
 ];

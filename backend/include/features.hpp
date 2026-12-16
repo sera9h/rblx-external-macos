@@ -32,6 +32,7 @@ bool flyFocused();
 void update();
 bool position(const visual::State& state, visual::Vec2& point);
 bool move(const visual::State& state, const visual::Vec2& point);
+bool nudge(float dx, float dy); // relative mouse movement, for games that lock the mouse
 
 }
 
@@ -392,6 +393,7 @@ float distance(const visual::Vec3& a, const visual::Vec3& b);
 float rank(float screenDistance, float playerDistance, const visual::State& state);
 bool cameraMode(uptr base, uptr& target);
 bool mouseMode(uptr base, uptr& target);
+bool relativeMode(uptr base, uptr& target);
 bool silentMode(uptr base, uptr& target);
 bool silent();
 bool held(); // trigger held, or always on

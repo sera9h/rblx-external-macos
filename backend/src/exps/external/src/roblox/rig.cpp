@@ -19,6 +19,18 @@ Type type(uptr humanoid) {
     return Type::Unknown;
 }
 
+// models without a humanoid (e.g. apocalypse rising zombies): tell the rig from its parts
+Type infer(uptr model, uptr humanoid) {
+    auto known = type(humanoid);
+    if (known != Type::Unknown || !memory::valid(model))
+        return known;
+    if (memory::valid(instance::findFirstChild(model, "UpperTorso")))
+        return Type::R15;
+    if (memory::valid(instance::findFirstChild(model, "Torso")))
+        return Type::R6;
+    return Type::Unknown;
+}
+
 const char* part(const std::string& name, Type type) {
     if (name == "Head")
         return "Head";

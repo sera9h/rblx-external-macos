@@ -53,11 +53,11 @@ uintptr_t target(uintptr_t base) {
             return player;
     }
 
-    if (config::current().triggerbot.humanoids) {
+    if (config::current().triggerbot.humanoids || config::current().text("game", "selected") == "apocalypserising") {
         for (const auto& model : humanoids::models()) {
             if (model.inst == local.character)
                 continue;
-            if (config::current().triggerbot.alivecheck && !checks::alive(model.humanoid))
+            if (config::current().triggerbot.alivecheck && model.humanoid && !checks::alive(model.humanoid))
                 continue;
             if (hit(model.inst, model.type, state, origin, wall))
                 return model.inst;

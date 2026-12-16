@@ -95,6 +95,7 @@ enum class Type : int32_t {
 };
 
 Type type(uptr humanoid);
+Type infer(uptr model, uptr humanoid); // from the humanoid, or from the body parts when there is none
 bool bodyPart(const std::string& name, Type type);
 const char* part(const std::string& name, Type type);
 const char* const* chain(int index);
