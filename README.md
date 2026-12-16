@@ -23,7 +23,7 @@
 
 ### Combat
 - **Aimbot**: camera, mouse, locked mouse or silent mode (plus silent grab in Fling Things and People)
-  - locked mouse: sends real mouse movement, for games with their own camera and a locked cursor (Dropzone), with a speed setting to match your sensitivity
+  - locked mouse: sends real mouse movement, for games with their own camera and a locked cursor, with a speed setting to match your sensitivity
   - target part: head, torso, arms, legs or random
   - closest to the mouse, the player, or hybrid
   - smoothness slider, always on, lock on
@@ -34,9 +34,6 @@
 - **Triggerbot**: delay, random delay and random reaction ranges, team / friend / alive / wall checks, NPC targets
 - **Hitbox expander**: adjustable size, friend / local player / team filters, NPC targets, whitelist
 - **Universal whitelist**: players ignored by every feature
-- **Game picker**: at every launch, choose Universal or a supported game from a list and confirm; change it later in Settings
-  - Dropzone: players in the `Live` folder
-  - Apocalypse Rising: players and zombies (zombies have no humanoid, their rig is read from their body parts)
 
 ### Visual
 - **ESP**: toggle box, skeleton and head dot separately, or all together

@@ -580,8 +580,6 @@ bool updateSettings(Data& data, const std::string& group, const std::string& jso
                 }
             } else if ([before isKindOfClass:[NSString class]]) {
                 valid = [after isKindOfClass:[NSString class]];
-                if (valid && group == "gamemode" && [key isEqualToString:@"selected"])
-                    valid = [@[@"universal", @"dropzone", @"apocalypserising"] containsObject:after];
                 if (valid && group == "aimbot" && [key isEqualToString:@"mode"])
                     valid = [after isEqualToString:@"Camera"] ||
                         [after isEqualToString:@"Mouse"] ||
@@ -674,7 +672,7 @@ bool State::load(const std::string& json) {
             [whitelist removeObjectForKey:@"radar"];
             normalized[@"whitelist"] = whitelist;
         }
-        [normalized removeObjectForKey:@"game"]; // old name of "gamemode" (clashed with the /game route)
+        [normalized removeObjectsForKeys:@[@"game", @"gamemode"]]; // removed game picker setting, left in older saved configs
         root = normalized;
 
         for (NSString* name in root) {

@@ -30,7 +30,7 @@ float rank(float screenDistance, float playerDistance, const visual::State& stat
 }
 
 static bool pickPart(uptr character, uptr humanoid, const std::string& name, bool locked, const visual::State& state, const visual::Vec2& center, const visual::Vec3& origin, const visual::Vec3& player, bool wall, float limit, float& best, visual::Vec3& point, bool& blocked) {
-    auto type = name == "Head" ? rig::Type::Unknown : rig::infer(character, humanoid);
+    auto type = name == "Head" ? rig::Type::Unknown : rig::type(humanoid);
     auto wanted = rig::part(name, type);
     if (!*wanted)
         return false;
@@ -139,12 +139,11 @@ bool pick(uptr& target, const visual::State& state, const visual::Vec2& center, 
             break;
     }
 
-    bool npcs = config::current().aimbot.humanoids || config::current().text("gamemode", "selected") == "apocalypserising";
-    if (npcs && (!locked || !picked)) {
+    if (config::current().aimbot.humanoids && (!locked || !picked)) {
         for (const auto& model : humanoids::models()) {
             if (model.inst == localplayer.character || (locked && model.inst != target))
                 continue;
-            if (config::current().aimbot.alivecheck && model.humanoid && !checks::alive(model.humanoid))
+            if (config::current().aimbot.alivecheck && !checks::alive(model.humanoid))
                 continue;
 
             if (!pickPart(model.inst, model.humanoid, part, locked, state, cursor, origin, position, wall, limit, best, point, blocked))

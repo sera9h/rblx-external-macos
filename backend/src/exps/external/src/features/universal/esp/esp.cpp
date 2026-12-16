@@ -356,24 +356,21 @@ static Frame frame(uintptr_t inst, uintptr_t character, const visual::State& sta
     }
 
     auto humanoid = gov::humanoid(character);
-    auto rigType = rig::infer(character, memory::valid(humanoid) ? humanoid : 0);
+    if (!memory::valid(humanoid))
+        return out;
+
+    auto rigType = rig::type(humanoid);
     if (rigType == rig::Type::Unknown)
         return out;
 
     out.name = instance::name(inst);
-    // characters named by an id (apocalypse rising) instead of the username
-    if (out.name.size() == 36 && out.name[8] == '-' && out.name[13] == '-')
-        out.name = "player";
     out.width = state.width;
     out.height = state.height;
 
     const auto& cfg = config::current().esp;
 
-    if (!memory::valid(humanoid)) {
-        out.health = out.maxHealth = 100.0f; // no humanoid, no health to read
-    } else if (!memory::read(humanoid + Offsets::Humanoid::Health, &out.health, sizeof(out.health)) || !memory::read(humanoid + Offsets::Humanoid::MaxHealth, &out.maxHealth, sizeof(out.maxHealth)) || !std::isfinite(out.health) || !std::isfinite(out.maxHealth)) {
+    if (!memory::read(humanoid + Offsets::Humanoid::Health, &out.health, sizeof(out.health)) || !memory::read(humanoid + Offsets::Humanoid::MaxHealth, &out.maxHealth, sizeof(out.maxHealth)) || !std::isfinite(out.health) || !std::isfinite(out.maxHealth))
         return out;
-    }
     if (out.health <= 0 || out.maxHealth <= 0) {
         out.gone = true;
         return out;
@@ -545,7 +542,7 @@ std::vector<Frame> frames(uptr base) {
     bool friendcheck = cfg.friendcheck;
     bool allowLocal = cfg.allowLocalplayer;
     bool allowTeam = cfg.allowLocalplayerTeam;
-    bool humanoidsOn = cfg.humanoids || config::current().text("gamemode", "selected") == "apocalypserising";
+    bool humanoidsOn = cfg.humanoids;
 
     auto lp = localplayer::get();
     auto local = lp.player;

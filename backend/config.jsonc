@@ -53,10 +53,6 @@
         "distance_limit_max": 0, // if it's 0 then it will be unlimited (in studs btw)
     },
 
-    "gamemode": {
-        "selected": "universal" // asked at every launch: "universal", "dropzone", "apocalypserising"
-    },
-
     "streamer": {
         "enabled": false // hide the menu and the overlay from screen recordings and screenshots
     },

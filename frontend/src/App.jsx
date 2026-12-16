@@ -6,8 +6,6 @@ import { listen } from "@tauri-apps/api/event";
 import { openPath, openUrl } from "@tauri-apps/plugin-opener";
 import { enableClickThrough } from "./utils/clickThrough";
 import { Sidebar, Tab, Search, Explorer, Notifications } from "./Components";
-import { GamePicker } from "./Components/GamePicker";
-import { games } from "./utils/games";
 import { externalTabs } from "./utils/tabs";
 import { allTabs, initialTabState, isOpenInGroup, tabReducer, visibleOpenIds } from "./utils/tabState";
 import { searchIndex } from "./utils/searchIndex";
@@ -142,11 +140,6 @@ function App() {
       configPicker.current?.click();
       return;
     }
-    if (id === "changeGame") {
-      setUiOpen(false);
-      setPickerOpen(true);
-      return;
-    }
     if (id === "openGithub") {
       try {
         await openUrl(repoUrl);
@@ -215,16 +208,6 @@ function App() {
   const closePanelTab = (id) => dispatch({ type: "close", id });
   // the menu window opens with right shift or the S button on the left, and closes with the red / yellow buttons
   const [uiOpen, setUiOpen] = useState(false);
-  // game picker: asked at every launch, and from settings
-  const [pickerOpen, setPickerOpen] = useState(true);
-  const [game, setGame] = useState("universal");
-  const pickGame = (id) => {
-    setGame(id);
-    setPickerOpen(false);
-    const picked = games.find((entry) => entry.id === id);
-    notify({ title: `playing ${picked?.name ?? id}`, message: "Press Right Shift or the S button to open the menu." });
-    send("gamemode", "selected", id); // not "game": that name is the game info route
-  };
   const hideUi = () => setUiOpen(false);
   useEffect(() => {
     let stop;
@@ -405,11 +388,11 @@ function App() {
       <div className="flex flex-1 min-h-0 items-center pl-4">
         <button
           type="button"
-          data-solid={uiOpen || pickerOpen ? undefined : ""}
+          data-solid={uiOpen ? undefined : ""}
           aria-label="Open Seraph"
           onClick={() => setUiOpen(true)}
           className={`glass grid size-11 cursor-pointer place-items-center rounded-full border border-stroke bg-toolbar text-lg font-semibold text-text-white transition-[opacity,transform] duration-200 hover:bg-hover ${
-            uiOpen || pickerOpen ? "pointer-events-none scale-90 opacity-0" : "opacity-100"
+            uiOpen ? "pointer-events-none scale-90 opacity-0" : "opacity-100"
           }`}
         >
           S
@@ -432,7 +415,7 @@ function App() {
         onRegisterCloseTab={registerPanelCloseRequest}
         onCloseTabStart={closePanelTab}
         mode={state.mode}
-        open={uiOpen && !searchOpen && !pickerOpen}
+        open={uiOpen && !searchOpen}
         category={activeCategory}
         title={activeTab?.tooltip?.toLowerCase()}
         onClose={hideUi}
@@ -458,7 +441,6 @@ function App() {
         onSelect={goToSearchEntry}
         onDismiss={() => dispatch({ type: "closeSearch" })}
       />
-      <GamePicker open={pickerOpen} current={game} onPick={pickGame} />
       <Notifications />
     </main>
   );

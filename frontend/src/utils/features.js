@@ -311,7 +311,6 @@ export const features = {
                     { kind: "action", id: "showConfig", label: "show config" },
                     { kind: "action", id: "importConfig", label: "import config" },
                     { kind: "action", id: "resetSettings", label: "restore defaults" },
-                    { kind: "action", id: "changeGame", label: "change game" },
                     { kind: "action", id: "checkUpdate", label: "check for updates" },
                     { kind: "action", id: "openGithub", label: "open github" },
                 ]),
