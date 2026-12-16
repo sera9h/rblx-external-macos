@@ -104,7 +104,6 @@ Offsets go to `backend/src/update`. If that folder isn't there, they go to `dump
 ## Credits
 
 - **Seraph** by [@sera9h](https://github.com/sera9h)
-- Based on software originally created by falrux. Seraph is a modified and rebranded version of it (see [LICENSE.md](LICENSE.md)).
 - The dumper is inspired by [Theo's Rbx Dumper V2](https://git.imtheo.lol/theo/RbxDumperV2/releases/tag/2.2.4).
 
 <div align="center">
