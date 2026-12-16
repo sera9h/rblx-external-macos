@@ -535,17 +535,17 @@ function TabPanel({ sidebar, registry, onClose, onRegisterCloseTab, onCloseTabSt
                 leaving ? "panel-out pointer-events-none" : "panel-in"
             }`}
         >
-            <header {...dragProps} className="flex shrink-0 items-center px-6 pt-5">
-                <span className="text-[22px] font-bold italic leading-none text-text-white" style={{ fontFamily: "Menlo, monospace" }}>seraph</span>
+            <header {...dragProps} className="flex shrink-0 items-center gap-2 px-6 pt-5">
                 <button
                     type="button"
                     aria-label="Close"
                     onClick={onClose}
                     onPointerDown={(event) => event.stopPropagation()}
-                    className="ml-auto grid size-7 cursor-pointer place-items-center rounded-full text-lg leading-none text-text-white/40 hover:bg-hover hover:text-text-white"
+                    className="-ml-2 grid size-7 cursor-pointer place-items-center rounded-full text-lg leading-none text-text-white/40 hover:bg-hover hover:text-text-white"
                 >
                     ×
                 </button>
+                <span className="text-[22px] font-bold italic leading-none text-text-white" style={{ fontFamily: "Menlo, monospace" }}>seraph</span>
             </header>
             {sidebar && <nav className="shrink-0 border-b border-stroke px-6">{sidebar}</nav>}
             <div className="flex min-h-0 flex-1 flex-col px-3 pt-3">

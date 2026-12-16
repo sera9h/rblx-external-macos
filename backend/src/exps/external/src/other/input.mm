@@ -56,9 +56,10 @@ static CGEventRef keyEvent(CGEventTapProxy, CGEventType type, CGEventRef event, 
 static void listen() {
     auto events = CGEventMaskBit(kCGEventKeyDown) | CGEventMaskBit(kCGEventFlagsChanged) |
         CGEventMaskBit(kCGEventLeftMouseDown) | CGEventMaskBit(kCGEventRightMouseDown) | CGEventMaskBit(kCGEventOtherMouseDown);
-    auto tap = CGEventTapCreate(kCGSessionEventTap, kCGHeadInsertEventTap, kCGEventTapOptionListenOnly, events, keyEvent, nullptr);
-    if (!tap)
-        return;
+    // fails while input monitoring isn't allowed: keep trying so keys start working once it is
+    CFMachPortRef tap = nullptr;
+    while (!(tap = CGEventTapCreate(kCGSessionEventTap, kCGHeadInsertEventTap, kCGEventTapOptionListenOnly, events, keyEvent, nullptr)))
+        std::this_thread::sleep_for(std::chrono::seconds(2));
 
     auto source = CFMachPortCreateRunLoopSource(nullptr, tap, 0);
     CFRunLoopAddSource(CFRunLoopGetCurrent(), source, kCFRunLoopCommonModes);

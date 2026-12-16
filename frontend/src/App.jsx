@@ -59,9 +59,20 @@ function App() {
   // version check: warn once per roblox version when the offsets were dumped from another one
   useEffect(() => {
     let warned = "";
+    let keyboardWarned = false;
     const check = async () => {
       try {
-        const { roblox, offsets, match } = await checkVersion();
+        const { roblox, offsets, match, keyboard } = await checkVersion();
+        if (keyboard === false && !keyboardWarned) {
+          keyboardWarned = true;
+          notify({
+            title: "keyboard access missing",
+            message:
+              "Seraph can't read the keyboard, so toggle keys and keyboard binds won't work. In System Settings → Privacy & Security → Input Monitoring, remove Seraph with −, then reopen Seraph and allow it.",
+            error: "input monitoring not allowed",
+            duration: 15000,
+          });
+        }
         if (match === false && roblox !== warned) {
           warned = roblox;
           notify({

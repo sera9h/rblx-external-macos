@@ -129,7 +129,9 @@ Client::Client(const config::Data& defaults) : settings(std::make_shared<config:
                 break;
             }
             bool known = !roblox.empty() && !offsets.empty();
-            return {200, "{\"roblox\":\"" + roblox + "\",\"offsets\":\"" + offsets + "\",\"match\":" + (known ? (roblox == offsets ? "true" : "false") : "null") + "}"};
+            // input monitoring: without it no keyboard key is seen (toggle keys, keybind picker); mouse buttons still work
+            bool keyboard = CGPreflightListenEventAccess();
+            return {200, "{\"roblox\":\"" + roblox + "\",\"offsets\":\"" + offsets + "\",\"match\":" + (known ? (roblox == offsets ? "true" : "false") : "null") + ",\"keyboard\":" + (keyboard ? "true" : "false") + "}"};
         }
 
         // keybind picker: next key / mouse button press within 2.5 s
