@@ -104,6 +104,7 @@ Offsets go to `backend/src/update`. If that folder isn't there, they go to `dump
 ## Credits
 
 - **Seraph** by [@sera9h](https://github.com/sera9h)
+- Based on [Noxium Revival](https://github.com/yeenrux/Noxium-Revival)
 - The dumper is inspired by [Theo's Rbx Dumper V2](https://git.imtheo.lol/theo/RbxDumperV2/releases/tag/2.2.4).
 
 <div align="center">
