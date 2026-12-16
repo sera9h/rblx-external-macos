@@ -139,7 +139,7 @@ bool pick(uptr& target, const visual::State& state, const visual::Vec2& center, 
             break;
     }
 
-    bool npcs = config::current().aimbot.humanoids || config::current().text("game", "selected") == "apocalypserising";
+    bool npcs = config::current().aimbot.humanoids || config::current().text("gamemode", "selected") == "apocalypserising";
     if (npcs && (!locked || !picked)) {
         for (const auto& model : humanoids::models()) {
             if (model.inst == localplayer.character || (locked && model.inst != target))

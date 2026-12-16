@@ -545,7 +545,7 @@ std::vector<Frame> frames(uptr base) {
     bool friendcheck = cfg.friendcheck;
     bool allowLocal = cfg.allowLocalplayer;
     bool allowTeam = cfg.allowLocalplayerTeam;
-    bool humanoidsOn = cfg.humanoids || config::current().text("game", "selected") == "apocalypserising";
+    bool humanoidsOn = cfg.humanoids || config::current().text("gamemode", "selected") == "apocalypserising";
 
     auto lp = localplayer::get();
     auto local = lp.player;

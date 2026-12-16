@@ -32,7 +32,7 @@ std::vector<uptr> players() {
 // the workspace folder the selected game keeps its characters in, or none.
 // add a game here (and in the launch picker) when it needs one.
 static std::string characterFolder() {
-    auto game = config::current().text("game", "selected");
+    auto game = config::current().text("gamemode", "selected");
     if (game == "dropzone")
         return "Live"; // Workspace.Live.<username>
     return {};

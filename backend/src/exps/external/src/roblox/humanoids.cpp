@@ -35,7 +35,7 @@ static void scan(api::Client* client) {
         auto players = playerModels();
         size_t count = 0;
         // apocalypse rising: zombies live in Workspace.Zombies without a humanoid
-        bool apoc = config::current().text("game", "selected") == "apocalypserising";
+        bool apoc = config::current().text("gamemode", "selected") == "apocalypserising";
         uptr zombies = apoc ? instance::findFirstChild(services::WorkspaceService(), "Zombies") : 0;
 
         while (!pending.empty()) {

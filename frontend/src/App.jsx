@@ -223,7 +223,7 @@ function App() {
     setPickerOpen(false);
     const picked = games.find((entry) => entry.id === id);
     notify({ title: `playing ${picked?.name ?? id}`, message: "Press Right Shift or the S button to open the menu." });
-    send("game", "selected", id);
+    send("gamemode", "selected", id); // not "game": that name is the game info route
   };
   const hideUi = () => setUiOpen(false);
   useEffect(() => {
