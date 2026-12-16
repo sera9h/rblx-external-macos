@@ -53,6 +53,10 @@
         "distance_limit_max": 0, // if it's 0 then it will be unlimited (in studs btw)
     },
 
+    "game": {
+        "selected": "universal" // asked at every launch: "universal", "dropzone"
+    },
+
     "streamer": {
         "enabled": false // hide the menu and the overlay from screen recordings and screenshots
     },
@@ -70,6 +74,8 @@
         "prediction": false, // aim where the target will be when the bullet arrives
         "bullet_speed": 1000, // studs/s, 0 = instant (hitscan)
         "prediction_ping": 0, // ms of extra lead for your ping
+        "reaction_delay": 0, // ms to wait before aiming at a new target (0 = instant)
+        "aim_spread": 0, // % random offset from the part's center, picked per target (0 = exact)
         "teamcheck": true,
         "friendcheck": false,
         "alivecheck": true,

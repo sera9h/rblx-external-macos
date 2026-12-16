@@ -1,23 +1,6 @@
 // @limnixz
-const sizes = {
-    md: {
-        track: "h-5 w-9 px-0.5 py-px",
-        knob: "size-4",
-        travel: "translate-x-3.5",
-        gap: "gap-1.5",
-    },
-    sm: {
-        track: "h-[16.8px] w-[30px] px-0.5 py-[1.4px]",
-        knob: "h-3 w-3.5",
-        travel: "translate-x-2.5",
-        gap: "gap-1",
-    },
-};
-
-const fade = "transition-opacity duration-250 ease-slow";
-
 export function Switch({ checked = false, onChange, size = "md", label, className = "" }) {
-    const s = sizes[size] ?? sizes.md;
+    const sm = size === "sm";
 
     return (
         <button
@@ -26,21 +9,21 @@ export function Switch({ checked = false, onChange, size = "md", label, classNam
             aria-checked={checked}
             aria-label={typeof label === "string" ? label : undefined}
             onClick={() => onChange?.(!checked)}
-            className={`flex w-fit max-w-full min-w-0 cursor-pointer items-center text-xs text-text-white ${s.gap} ${className}`}
+            className={`flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 text-xs ${sm ? "text-text-white/70" : "text-text-white"} ${className}`}
         >
+            {label !== undefined && <span className="min-w-0 truncate text-left">{label}</span>}
             <span
-                className={`relative flex shrink-0 items-center overflow-hidden rounded-xl border bg-toolbar transition-colors duration-250 ease-slow ${s.track} ${
-                    checked ? "border-stroke-light" : "border-stroke"
+                aria-hidden="true"
+                className={`relative flex shrink-0 items-center rounded-full p-[2px] ${sm ? "h-4 w-7" : "h-[18px] w-8"} ${
+                    checked ? "bg-accent" : "bg-white/12"
                 }`}
             >
-                <span aria-hidden="true" className={`absolute inset-0 bg-tb-button ${fade} ${checked ? "opacity-100" : "opacity-0"}`} />
                 <span
-                    className={`relative shrink-0 overflow-hidden rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${s.knob} ${
-                        checked ? `${s.travel} opacity-100` : "opacity-70"
+                    className={`rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${sm ? "size-3" : "size-3.5"} ${
+                        checked ? (sm ? "translate-x-3" : "translate-x-3.5") : ""
                     }`}
                 />
             </span>
-            {label !== undefined && <span className="min-w-0 truncate">{label}</span>}
         </button>
     );
 }

@@ -10,7 +10,7 @@ bool cameraMode(uptr base, uptr& target) {
 
     visual::Vec2 center{state.width * 0.5f, state.height * 0.5f};
     visual::Vec3 point{};
-    if (!pick(target, state, center, point))
+    if (!pick(target, state, center, point) || !humanize(target, point))
         return false;
 
     point = filterAim(target, point, predictionLead(point));

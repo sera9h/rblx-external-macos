@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <random>
 
 namespace aimbot {
 
@@ -87,6 +88,57 @@ inline float predictionLead(const visual::Vec3& point) {
             lead += distance / speed;
     }
     return std::clamp(lead, 0.0f, 1.0f);
+}
+
+// human touch, per lock: wait a reaction delay before aiming at a new target,
+// and aim at a random point near the part instead of its exact center.
+// returns false while the delay is still running.
+inline bool humanize(uintptr_t target, visual::Vec3& point) {
+    using clock = std::chrono::steady_clock;
+    struct State {
+        uintptr_t target = 0;
+        clock::time_point locked{};
+        clock::time_point seen{};
+        float delay = 0.0f;
+        visual::Vec3 offset{};
+    };
+    static thread_local State h;
+    static thread_local std::mt19937 rng{std::random_device{}()};
+
+    const auto& cfg = config::current();
+    auto now = clock::now();
+    // a new lock: another target, or the same one after letting go of the trigger
+    bool fresh = target != h.target || std::chrono::duration<float>(now - h.seen).count() > 0.15f;
+    h.seen = now;
+    if (fresh) {
+        std::uniform_real_distribution<float> unit(-1.0f, 1.0f);
+        std::uniform_real_distribution<float> vary(0.8f, 1.2f);
+
+        h.target = target;
+        h.locked = now;
+        // reaction delay in ms, varied by +/-20% each lock so it isn't always the same
+        h.delay = std::clamp(cfg.number("aimbot", "reaction_delay"), 0.0f, 1000.0f) / 1000.0f * vary(rng);
+
+        // aim spread in %: 100% = up to 0.6 studs from the part's center (about half a head)
+        float radius = std::clamp(cfg.number("aimbot", "aim_spread"), 0.0f, 100.0f) / 100.0f * 0.6f;
+        visual::Vec3 dir{};
+        float length = 0.0f;
+        for (int i = 0; i < 8 && (length <= 0.0f || length > 1.0f); ++i) {
+            dir = {unit(rng), unit(rng), unit(rng)};
+            length = std::sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+        }
+        if (!(length > 0.0f && length <= 1.0f))
+            dir = {};
+        h.offset = {dir.x * radius, dir.y * radius, dir.z * radius};
+    }
+
+    if (std::chrono::duration<float>(now - h.locked).count() < h.delay)
+        return false;
+
+    point.x += h.offset.x;
+    point.y += h.offset.y;
+    point.z += h.offset.z;
+    return true;
 }
 
 inline float smoothStep() {

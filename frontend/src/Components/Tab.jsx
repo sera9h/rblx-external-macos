@@ -1,6 +1,6 @@
 // @limnixz
 import { Fragment, memo, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { IconRadiusBottomRight, IconX } from "@tabler/icons-react";
+import { IconX } from "@tabler/icons-react";
 import { usePanel } from "../utils/usePanel";
 import { Divider } from "./Divider";
 import { FeatureGrid } from "./FeatureGrid";
@@ -338,7 +338,7 @@ function TabHeader({ tabs, activeId, category, title, switcherMode, enteringDela
 }
 
 function TabPanel({ sidebar, registry, onClose, onRegisterCloseTab, onCloseTabStart, tabs = [], activeId, onSelectTab, category, title, mode, leaving, values, onValueChange, onAction, focus }) {
-    const { panel, dragProps, resizeProps } = usePanel("tab", registry);
+    const { panel, dragProps } = usePanel("tab", registry);
     const previousTabIds = useRef([]);
     const previousMode = useRef(mode);
     const closeTimers = useRef(new Map());
@@ -531,45 +531,26 @@ function TabPanel({ sidebar, registry, onClose, onRegisterCloseTab, onCloseTabSt
         <section
             ref={panel}
             data-solid
-            className={`fixed left-0 top-0 glass flex h-[420px] w-[640px] select-none flex-row overflow-hidden rounded-[0.875rem] border border-stroke bg-toolbar ${
+            className={`modern glass fixed left-0 top-0 flex h-[620px] w-[620px] select-none flex-col overflow-hidden rounded-[14px] border border-stroke bg-toolbar ${
                 leaving ? "panel-out pointer-events-none" : "panel-in"
             }`}
         >
-            {sidebar && (
-                <aside className="flex shrink-0 flex-col items-center gap-2 border-r border-divider bg-black/25 px-1.5 pt-3.5 pb-2">
-                    <div {...dragProps} className="flex h-4 items-center pl-0.5">{trafficLights}</div>
-                    <div className="flex flex-1 items-center">{sidebar}</div>
-                </aside>
-            )}
-            <div className="flex min-w-0 flex-1 flex-col">
-            <header {...dragProps} className="flex h-10 shrink-0 items-center gap-1.5 px-2">
-                {!sidebar && trafficLights}
-                <TabHeader
-                    tabs={panelTabs}
-                    activeId={activeId}
-                    category={category}
-                    title={title}
-                    switcherMode={mode}
-                    enteringDelays={enteringDelays}
-                    dividerDelays={dividerDelays}
-                    closingIds={closingIds}
-                    closingTabSnapshots={closingTabSnapshots}
-                    closingToTitle={closingToTitle}
-                    onSelectTab={onSelectTab}
-                    onCloseTab={closeTab}
-                />
+            <header {...dragProps} className="flex shrink-0 items-center px-6 pt-5">
+                <span className="text-[22px] font-bold italic leading-none text-text-white" style={{ fontFamily: "Menlo, monospace" }}>seraph</span>
+                <button
+                    type="button"
+                    aria-label="Close"
+                    onClick={onClose}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    className="ml-auto grid size-7 cursor-pointer place-items-center rounded-full text-lg leading-none text-text-white/40 hover:bg-hover hover:text-text-white"
+                >
+                    ×
+                </button>
             </header>
-            <Divider className="w-[calc(95%+5.7px)]" />
-            <FeatureGrid featureId={activeId} values={values} onValueChange={onValueChange} onAction={onAction} focus={focus} />
+            {sidebar && <nav className="shrink-0 border-b border-stroke px-6">{sidebar}</nav>}
+            <div className="flex min-h-0 flex-1 flex-col px-3 pt-3">
+                <FeatureGrid featureId={activeId} values={values} onValueChange={onValueChange} onAction={onAction} focus={focus} />
             </div>
-            <button
-                type="button"
-                aria-label="Resize tab"
-                {...resizeProps}
-                className="tab-resizer absolute bottom-1 right-1 z-10 grid size-7 cursor-nwse-resize place-items-center rounded-md text-text-white/50 hover:text-text-white"
-            >
-                <IconRadiusBottomRight strokeWidth={2} className="size-5.5" />
-            </button>
         </section>
     );
 }

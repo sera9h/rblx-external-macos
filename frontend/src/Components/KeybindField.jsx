@@ -54,18 +54,14 @@ export function KeybindField({ label, value, onChange, compact = false }) {
     // compact: a small key chip beside a switch; empty shows a faint "+ key" so it stays optional
     if (compact) {
         return (
-            <div className="flex shrink-0 items-center gap-0.5 text-[0.6875rem]">
+            <div className="flex w-14 shrink-0 items-center justify-end gap-0.5 text-[11px]">
                 <button
                     type="button"
                     aria-label={label}
                     title={value ? `${label}: ${shown}` : `${label} (optional)`}
                     onClick={listen}
-                    className={`cursor-pointer rounded-md border px-1.5 py-0.5 text-center transition-colors ${
-                        listening
-                            ? "border-stroke-light bg-accent/20 text-text-white"
-                            : value
-                              ? "border-stroke bg-white/[0.06] text-text-white hover:bg-hover"
-                              : "border-transparent text-text-white/35 hover:bg-hover hover:text-text-white/70"
+                    className={`cursor-pointer rounded-md px-1.5 py-0.5 text-center ${
+                        listening ? "bg-accent/25 text-white" : value ? "bg-white/[0.07] text-text-white/80 hover:bg-white/[0.12]" : "text-text-white/25 hover:text-text-white/60"
                     }`}
                 >
                     {listening ? "press…" : value ? shown : "+ key"}
@@ -75,7 +71,7 @@ export function KeybindField({ label, value, onChange, compact = false }) {
                         type="button"
                         aria-label={`Clear ${label}`}
                         onClick={() => onChange?.("")}
-                        className="grid size-4 cursor-pointer place-items-center rounded text-text-white/40 hover:bg-hover hover:text-text-white"
+                        className="grid size-4 cursor-pointer place-items-center rounded text-text-white/30 hover:bg-hover hover:text-text-white"
                     >
                         ×
                     </button>

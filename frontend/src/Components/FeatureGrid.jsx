@@ -140,8 +140,8 @@ function SwitchSection({ section: base, read, write, flag }) {
     const on = read(section);
     return (
         <div className="flex shrink-0 flex-col">
-            <div className="flex min-w-0 items-center justify-between gap-2">
-                <div data-feature={base.id} className="feature-target w-fit min-w-0 max-w-full">
+            <div className="flex min-w-0 items-center gap-2">
+                <div data-feature={base.id} className="feature-target min-w-0 flex-1">
                     <Switch label={section.label} checked={on} onChange={(next) => write(section, next)} />
                 </div>
                 {section.hotkey && (
@@ -298,11 +298,8 @@ function AreaSection({ section }) {
 
 function GroupSection({ section, read, write, onAction, flag }) {
     return (
-        <div data-group className="flex shrink-0 flex-col gap-2.5 rounded-[10px] border border-stroke bg-white/[0.04] px-3 pb-2.5 pt-2">
-            <div className="flex flex-col gap-1.5">
-                <span className="text-[0.6875rem] font-semibold text-text-white/50">{section.label}</span>
-                <Divider className="w-full" />
-            </div>
+        <div data-group className="flex shrink-0 flex-col gap-3 pb-4">
+            <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-text-white/40">{section.label}</span>
             {section.sections.map((child) => (
                 <Section key={child.id} section={child} read={read} write={write} onAction={onAction} flag={flag} />
             ))}

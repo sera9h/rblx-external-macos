@@ -580,6 +580,8 @@ bool updateSettings(Data& data, const std::string& group, const std::string& jso
                 }
             } else if ([before isKindOfClass:[NSString class]]) {
                 valid = [after isKindOfClass:[NSString class]];
+                if (valid && group == "game" && [key isEqualToString:@"selected"])
+                    valid = [@[@"universal", @"dropzone"] containsObject:after];
                 if (valid && group == "aimbot" && [key isEqualToString:@"mode"])
                     valid = [after isEqualToString:@"Camera"] ||
                         [after isEqualToString:@"Mouse"] ||

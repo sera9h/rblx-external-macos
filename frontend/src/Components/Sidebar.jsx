@@ -114,6 +114,27 @@ export function Sidebar({ tabs = externalTabs, value = null, onChange, onContext
         }, 60);
     };
 
+    if (embedded) {
+        return (
+            <div ref={rootRef} data-solid className="flex items-center gap-6">
+                {layout
+                    .filter((tab) => !tab.divider && !disabledOptions.includes(tab.id))
+                    .map((tab) => (
+                        <button
+                            key={tab.id}
+                            id={tab.id}
+                            type="button"
+                            onClick={(event) => clickTab(event, tab)}
+                            onContextMenu={(event) => contextTab(event, tab)}
+                            className={`modern-tab ${tab.id === activeTab ? "is-active" : selectedIds.includes(tab.id) ? "is-selected" : ""}`}
+                        >
+                            {tab.tooltip}
+                        </button>
+                    ))}
+            </div>
+        );
+    }
+
     return (
         <div
             ref={rootRef}

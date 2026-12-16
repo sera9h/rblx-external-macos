@@ -27,11 +27,13 @@
   - closest to the mouse, the player, or hybrid
   - smoothness slider, always on, lock on
   - prediction: leads moving targets using bullet speed and ping (camera and mouse modes)
+  - reaction delay and aim spread: waits a moment before locking a new target and aims near the part instead of its exact center (camera and mouse modes)
   - custom trigger key: any keyboard key or mouse button, thumb buttons (Mouse 4 / Mouse 5) included
   - team, friend, alive and wall checks, NPC (humanoid) targets, whitelist
 - **Triggerbot**: delay, random delay and random reaction ranges, team / friend / alive / wall checks, NPC targets
 - **Hitbox expander**: adjustable size, friend / local player / team filters, NPC targets, whitelist
 - **Universal whitelist**: players ignored by every feature
+- **Game picker**: at every launch, choose Universal or a supported game (Dropzone) from a list and confirm; change it later in Settings
 
 ### Visual
 - **ESP**: toggle box, skeleton and head dot separately, or all together

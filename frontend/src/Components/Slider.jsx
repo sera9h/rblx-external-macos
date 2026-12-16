@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const sizes = {
-    md: { bar: "h-2.5", knob: 16, knobClass: "size-4", box: "h-4" },
-    sm: { bar: "h-2", knob: 14, knobClass: "size-3.5", box: "h-3.5" },
+    md: { knob: 12, box: "h-3.5" },
+    sm: { knob: 12, box: "h-3.5" },
 };
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -83,10 +83,8 @@ export function Slider({ value = 0, min = 0, max = 100, step = 1, onChange, size
         onChange?.(clamp(Number(next.toFixed(decimalsOf(step))), min, max));
     };
 
-    const glide = dragging ? "" : "transition-[left,width] duration-175 ease-slow";
-
     return (
-        <div className={`flex w-[45%] min-w-24 flex-col gap-1.5 ${className}`}>
+        <div className={`flex w-full min-w-24 flex-col gap-1.5 ${className}`}>
             <div className="flex items-baseline justify-between gap-2 text-xs">
                 <span className="min-w-0 truncate text-text-white">{label}</span>
                 <span className="flex shrink-0 items-baseline tabular-nums">
@@ -126,14 +124,11 @@ export function Slider({ value = 0, min = 0, max = 100, step = 1, onChange, size
                 className={`relative w-full cursor-pointer touch-none outline-none ${s.box}`}
                 style={{ "--p": progress, "--k": `${s.knob}px` }}
             >
-                <div className={`absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-stroke bg-toolbar ${s.bar}`}>
-                    <div
-                        className={`h-full rounded-full bg-tb-button ${glide}`}
-                        style={{ width: "calc(var(--p) * (100% - var(--k)) + var(--k) / 2)" }}
-                    />
+                <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full bg-accent" style={{ width: "calc(var(--p) * (100% - var(--k)) + var(--k) / 2)" }} />
                 </div>
                 <div
-                    className={`absolute top-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 bg-white shadow-[0_1px_4px_rgba(0,0,0,0.5)] ${s.knobClass} ${glide}`}
+                    className="absolute top-1/2 size-3 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
                     style={{ left: "calc(var(--p) * (100% - var(--k)))" }}
                 />
             </div>

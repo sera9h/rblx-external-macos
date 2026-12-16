@@ -750,3 +750,107 @@ body {
 }
 .traffic:hover svg { opacity: 1; }
 .traffic button:active { filter: brightness(0.8); }
+
+/* calm mode: no sliding, scaling, blurring or staggered entrances.
+   only a short fade when the menu opens/closes and quick colour feedback on controls. */
+*,
+*::before,
+*::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+}
+
+button,
+button *,
+input,
+[role="switch"],
+[role="switch"] * {
+    transition-property: color, background-color, border-color !important;
+    transition-duration: 120ms !important;
+}
+
+/* the switch knob slides quickly instead of jumping */
+[role="switch"] span span {
+    transition-property: transform, background-color !important;
+    transition-duration: 120ms !important;
+}
+
+@keyframes calm-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes calm-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.panel-in {
+    animation: calm-fade-in 120ms ease-out both !important;
+}
+
+.panel-out {
+    animation: calm-fade-out 100ms ease-in both !important;
+}
+
+/* modern clean theme: neutral charcoal, one accent colour, roomy layout, sections without frames */
+:root {
+    --color-text-white: #ececf0;
+    --color-stroke: rgb(255 255 255 / 0.07);
+    --color-stroke-light: #8b7cff;
+    --color-hover: rgb(255 255 255 / 0.06);
+    --color-divider: rgb(255 255 255 / 0.06);
+    --color-accent: #8b7cff;
+    --color-accent-stroke: #a597ff;
+    --background-image-toolbar: linear-gradient(#1b1b1e, #1b1b1e);
+    --background-image-tb-button: linear-gradient(#8b7cff, #8b7cff);
+    --background-image-button: linear-gradient(#2a2a2f, #2a2a2f);
+    --color-button-stroke: rgb(255 255 255 / 0.06);
+}
+
+.glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+}
+
+.modern {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* slightly larger text everywhere in the window */
+.modern .text-xs {
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.modern-tab {
+    position: relative;
+    cursor: pointer;
+    padding: 10px 0 9px;
+    font-size: 13px;
+    color: rgb(236 236 240 / 0.45);
+}
+
+.modern-tab:hover {
+    color: rgb(236 236 240 / 0.8);
+}
+
+.modern-tab.is-active,
+.modern-tab.is-selected {
+    color: #ececf0;
+}
+
+.modern-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+}

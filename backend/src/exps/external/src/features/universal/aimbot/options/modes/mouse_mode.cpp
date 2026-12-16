@@ -13,7 +13,7 @@ bool mouseMode(uptr base, uptr& target) {
         return false;
 
     visual::Vec3 point{};
-    if (!pick(target, state, center, point))
+    if (!pick(target, state, center, point) || !humanize(target, point))
         return false;
 
     point = filterAim(target, point, predictionLead(point));
