@@ -42,6 +42,9 @@ std::pair<int, std::string> remoteRequest(const std::string& method, const std::
 
     if (method != "POST")
         return {405, {}};
+    // offsets dumped without the remote spy functions (roblox update the dumper couldn't read)
+    if (!static_cast<uintptr_t>(Offsets::RemoteEvents::OnClientEvent))
+        return {503, {}};
     if (!ready())
         return {409, {}};
     if (client->proc.arch != CPU_TYPE_ARM64 && client->proc.arch != CPU_TYPE_X86_64)

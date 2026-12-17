@@ -79,8 +79,29 @@ int main(int argc, char** argv) {
         userinputservice::scan();
         humanoid::scan(hum);
         basepart::scan();
-        renderer::scan();
-        remote::scan();
+        // the renderer layout (chams only) is read from roblox's machine code and can break on an update:
+        // keep going without it, leave its offsets at 0 so the backend turns chams off
+        try {
+            renderer::scan();
+        } catch (const std::exception&) {
+            std::cerr << "renderer layout not found: chams offsets left at 0, chams disabled\n";
+            for (const char* field : {
+                     "FastCluster::VTableRva", "FastCluster::VTableRvaSub", "FastCluster::MeshEntityVTableRva",
+                     "FastClusterBinding::VTableRva", "FastClusterBinding::Owner", "FastClusterEntity::VTableRva",
+                     "FastClusterEntity::RenderEntityVTableRva", "FastClusterEntity::TechniqueArrayPtr",
+                     "FastClusterEntity::RenderQueueId", "FastClusterEntity::AlphaByte", "TechniqueArray::BeginOffset",
+                     "TechniqueArray::EndOffset", "MaterialLayer::Stride", "MaterialLayer::FillModeByte",
+                     "MaterialLayer::MatFlags", "MaterialLayer::Param", "MaterialLayer::Flags2", "MaterialLayer::ColorData",
+                     "FastCluster::OcclusionFlag", "BasePart::ClusterNode"})
+                dump::add(field, 0);
+        }
+        // remote spy hooks are also read from roblox's machine code: keep going without them
+        // (missing offsets are filled with 0 when the header is merged, the backend then refuses to start the remote spy)
+        try {
+            remote::scan();
+        } catch (const std::exception&) {
+            std::cerr << "remote spy functions not found: remote spy disabled\n";
+        }
         dump::save(output);
         dump::print();
         finish();

@@ -361,6 +361,10 @@ static void gather(uptr character, uptr base, std::unordered_set<uptr>& entities
 }
 
 int run(bool background) {
+    // offsets dumped without the renderer layout (roblox update the dumper couldn't read): chams stay off
+    if (!static_cast<uptr>(Offsets::FastClusterEntity::VTableRva) || !static_cast<uptr>(Offsets::TechniqueArray::EndOffset))
+        return 0;
+
     bool on = false;
     int last = -1;
     int color0 = -1;
