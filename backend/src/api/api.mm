@@ -212,8 +212,6 @@ void Client::clear() {
     game = 0;
     ++epoch;
 
-    script::websocket::clear(*this);
-
     std::scoped_lock hold(player.lock, npcs.lock, wall, playersLock);
 
     walls.reset();

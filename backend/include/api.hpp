@@ -127,7 +127,6 @@ struct Store {
 
 }
 
-namespace script::websocket { struct State; }
 namespace remote::monitor { class Capture; }
 
 namespace api {
@@ -158,7 +157,6 @@ struct Client {
     std::atomic_bool input = false;
     std::atomic<uint64_t> inputId{UINT64_MAX};
     std::array<std::atomic_bool, 128> keys{};
-    std::shared_ptr<script::websocket::State> ws;
     std::shared_ptr<remote::monitor::Capture> remote;
     localplayer::Cache player;
     humanoids::Cache npcs;
@@ -178,6 +176,7 @@ struct Client {
 };
 
 void loadHeadshots(Client* client, const std::vector<PlayerInfo>& players, uint64_t epoch);
+bool webGet(const std::string& url, std::string& out);
 
 void bind(Client* client);
 bool refresh();

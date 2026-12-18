@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useFixedPanel } from "../utils/usePanel";
 
-const defaultOptions = ["external", "executor"];
+const defaultOptions = ["external"];
 
 export function Switcher({ options = defaultOptions, disabledOptions = [], value, onChange, registry }) {
   const [innerValue, setInnerValue] = useState(options[0]);

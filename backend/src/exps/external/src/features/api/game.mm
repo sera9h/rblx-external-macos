@@ -14,12 +14,12 @@ static std::string gameName(uint64_t universe) {
     if (found != names.end())
         return found->second;
 
-    auto response = script::http::request("GET", "https://games.roblox.com/v1/games?universeIds=" + std::to_string(universe), {}, {});
-    if (!response.ok)
+    std::string body;
+    if (!webGet("https://games.roblox.com/v1/games?universeIds=" + std::to_string(universe), body))
         return {};
 
     @autoreleasepool {
-        NSData* data = [NSData dataWithBytes:response.body.data() length:response.body.size()];
+        NSData* data = [NSData dataWithBytes:body.data() length:body.size()];
         id root = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
         NSArray* games = [root isKindOfClass:[NSDictionary class]] ? root[@"data"] : nil;
         NSDictionary* game = [games isKindOfClass:[NSArray class]] ? games.firstObject : nil;
@@ -42,12 +42,12 @@ static std::string gameIcon(uint64_t universe) {
     if (found != icons.end())
         return found->second;
 
-    auto response = script::http::request("GET", "https://thumbnails.roblox.com/v1/games/icons?universeIds=" + std::to_string(universe) + "&size=150x150&format=Png&isCircular=false", {}, {});
-    if (!response.ok)
+    std::string body;
+    if (!webGet("https://thumbnails.roblox.com/v1/games/icons?universeIds=" + std::to_string(universe) + "&size=150x150&format=Png&isCircular=false", body))
         return {};
 
     @autoreleasepool {
-        NSData* data = [NSData dataWithBytes:response.body.data() length:response.body.size()];
+        NSData* data = [NSData dataWithBytes:body.data() length:body.size()];
         id root = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
         NSArray* list = [root isKindOfClass:[NSDictionary class]] ? root[@"data"] : nil;
         NSDictionary* item = [list isKindOfClass:[NSArray class]] ? list.firstObject : nil;

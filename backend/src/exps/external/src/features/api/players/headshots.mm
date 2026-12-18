@@ -27,13 +27,12 @@ void loadHeadshots(Client* client, const std::vector<PlayerInfo>& players, uint6
         }
 
         auto url = "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" + ids + "&size=48x48&format=Png&isCircular=false";
-        auto response = script::http::request("GET", url, {}, {});
-
-        if (!response.ok)
+        std::string body;
+        if (!webGet(url, body))
             continue;
 
         @autoreleasepool {
-            NSData* data = [NSData dataWithBytes:response.body.data() length:response.body.size()];
+            NSData* data = [NSData dataWithBytes:body.data() length:body.size()];
             id root = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
             NSArray* list = [root isKindOfClass:[NSDictionary class]] ? root[@"data"] : nil;
 
