@@ -19,6 +19,19 @@
 > [!NOTE]
 > This is a **work in progress**. Expect things to be unfinished or buggy. Contributions are welcome.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src=".github/screenshots/player.png" alt="Player tab" /></td>
+    <td><img src=".github/screenshots/visual.png" alt="Visual tab" /></td>
+  </tr>
+  <tr>
+    <td><img src=".github/screenshots/combat.png" alt="Combat tab" /></td>
+    <td><img src=".github/screenshots/settings.png" alt="Settings tab" /></td>
+  </tr>
+</table>
+
 ## Features
 
 ### Combat
