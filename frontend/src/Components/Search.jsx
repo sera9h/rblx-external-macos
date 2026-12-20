@@ -80,7 +80,7 @@ function SearchPanel({ items, onSelect, onDismiss, leaving }) {
         <div
             ref={panelRef}
             data-solid
-            className={`fixed left-1/2 flex -translate-x-1/2 flex-col overflow-hidden rounded-2xl border-2 border-stroke bg-toolbar shadow-[0_8px_24px_rgba(0,0,0,0.45)] ${
+            className={`fixed left-1/2 flex -translate-x-1/2 flex-col overflow-hidden rounded-2xl border-2 border-stroke bg-toolbar shadow-[0_8px_24px_rgba(0,0,0,0.16)] ${
                 leaving ? "panel-out pointer-events-none" : "panel-in"
             }`}
             style={{

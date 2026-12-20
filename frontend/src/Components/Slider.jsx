@@ -124,11 +124,11 @@ export function Slider({ value = 0, min = 0, max = 100, step = 1, onChange, size
                 className={`relative w-full cursor-pointer touch-none outline-none ${s.box}`}
                 style={{ "--p": progress, "--k": `${s.knob}px` }}
             >
-                <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/10">
+                <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-black/[0.12]">
                     <div className="h-full rounded-full bg-accent" style={{ width: "calc(var(--p) * (100% - var(--k)) + var(--k) / 2)" }} />
                 </div>
                 <div
-                    className="absolute top-1/2 size-3 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
+                    className="absolute top-1/2 size-3 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_3px_rgba(0,0,0,0.22)]"
                     style={{ left: "calc(var(--p) * (100% - var(--k)))" }}
                 />
             </div>

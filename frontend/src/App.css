@@ -650,20 +650,20 @@ body {
 
 @keyframes feature-flash {
     0% {
-        background-color: rgb(91 134 255 / 0);
-        box-shadow: inset 0 0 0 1px rgb(91 134 255 / 0);
+        background-color: rgb(110 110 115 / 0);
+        box-shadow: inset 0 0 0 1px rgb(110 110 115 / 0);
     }
     16% {
-        background-color: rgb(91 134 255 / 0.28);
-        box-shadow: inset 0 0 0 1px rgb(91 134 255 / 0.9);
+        background-color: rgb(110 110 115 / 0.28);
+        box-shadow: inset 0 0 0 1px rgb(110 110 115 / 0.9);
     }
     55% {
-        background-color: rgb(91 134 255 / 0.2);
-        box-shadow: inset 0 0 0 1px rgb(91 134 255 / 0.65);
+        background-color: rgb(110 110 115 / 0.2);
+        box-shadow: inset 0 0 0 1px rgb(110 110 115 / 0.65);
     }
     100% {
-        background-color: rgb(91 134 255 / 0);
-        box-shadow: inset 0 0 0 1px rgb(91 134 255 / 0);
+        background-color: rgb(110 110 115 / 0);
+        box-shadow: inset 0 0 0 1px rgb(110 110 115 / 0);
     }
 }
 
@@ -795,25 +795,38 @@ input,
     animation: calm-fade-out 100ms ease-in both !important;
 }
 
-/* modern clean theme: neutral charcoal, one accent colour, roomy layout, sections without frames */
+/* macOS light grey theme: light grey window, dark text, graphite accent, hairline separators */
 :root {
-    --color-text-white: #ececf0;
-    --color-stroke: rgb(255 255 255 / 0.07);
-    --color-stroke-light: #8b7cff;
-    --color-hover: rgb(255 255 255 / 0.06);
-    --color-divider: rgb(255 255 255 / 0.06);
-    --color-accent: #8b7cff;
-    --color-accent-stroke: #a597ff;
-    --background-image-toolbar: linear-gradient(#1b1b1e, #1b1b1e);
-    --background-image-tb-button: linear-gradient(#8b7cff, #8b7cff);
-    --background-image-button: linear-gradient(#2a2a2f, #2a2a2f);
-    --color-button-stroke: rgb(255 255 255 / 0.06);
+    --color-text-white: #1d1d1f; /* primary text */
+    --color-text-black: #ffffff; /* text on the graphite accent */
+    --color-stroke: rgb(0 0 0 / 0.12);
+    --color-stroke-light: #8e8e93;
+    --color-hover: rgb(0 0 0 / 0.05);
+    --color-divider: rgb(0 0 0 / 0.08);
+    --color-accent: #6e6e73;
+    --color-accent-stroke: #8e8e93;
+    --background-image-toolbar: linear-gradient(180deg, rgb(226 226 230 / 0.74) 0%, rgb(206 206 211 / 0.8) 100%);
+    --background-image-tb-button: linear-gradient(180deg, #77777c 0%, #6a6a6f 100%);
+    --background-image-button: linear-gradient(180deg, #ffffff 0%, #f4f4f6 100%);
+    --color-button-stroke: rgb(0 0 0 / 0.1);
 }
 
+/* frosted glass window: translucent grey, top highlight, hairline edge, soft shadow */
 .glass {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: 0 20px 60px rgb(0 0 0 / 0.55), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.6),
+        inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
+        0 0 0 0.5px rgb(0 0 0 / 0.22),
+        0 22px 55px rgb(0 0 0 / 0.28),
+        0 4px 12px rgb(0 0 0 / 0.1);
+}
+
+/* popovers and fields on the glass blur what is behind them too */
+.bg-toolbar {
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
 }
 
 .modern {
@@ -832,16 +845,16 @@ input,
     cursor: pointer;
     padding: 10px 0 9px;
     font-size: 13px;
-    color: rgb(236 236 240 / 0.45);
+    color: rgb(29 29 31 / 0.5);
 }
 
 .modern-tab:hover {
-    color: rgb(236 236 240 / 0.8);
+    color: rgb(29 29 31 / 0.8);
 }
 
 .modern-tab.is-active,
 .modern-tab.is-selected {
-    color: #ececf0;
+    color: #1d1d1f;
 }
 
 .modern-tab.is-active::after {

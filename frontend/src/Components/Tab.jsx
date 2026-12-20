@@ -514,7 +514,7 @@ function TabPanel({ sidebar, registry, onClose, onRegisterCloseTab, onCloseTabSt
     }, [onRegisterCloseTab]);
 
     const trafficLights = (
-        <div className="traffic shrink-0">
+        <div className="traffic shrink-0" onPointerDown={(event) => event.stopPropagation()}>
                     <button type="button" aria-label="Close" onClick={onClose} className="tl-close">
                         <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5" /></svg>
                     </button>
@@ -536,16 +536,8 @@ function TabPanel({ sidebar, registry, onClose, onRegisterCloseTab, onCloseTabSt
             }`}
         >
             <header {...dragProps} className="flex shrink-0 items-center gap-2 px-6 pt-5">
-                <button
-                    type="button"
-                    aria-label="Close"
-                    onClick={onClose}
-                    onPointerDown={(event) => event.stopPropagation()}
-                    className="-ml-2 grid size-7 cursor-pointer place-items-center rounded-full text-lg leading-none text-text-white/40 hover:bg-hover hover:text-text-white"
-                >
-                    ×
-                </button>
-                <span className="text-[22px] font-bold italic leading-none text-text-white" style={{ fontFamily: "Menlo, monospace" }}>seraph</span>
+                {trafficLights}
+                <span className="ml-2 text-[22px] font-bold italic leading-none text-text-white" style={{ fontFamily: "Menlo, monospace" }}>seraph</span>
             </header>
             {sidebar && <nav className="shrink-0 border-b border-stroke px-6">{sidebar}</nav>}
             <div className="flex min-h-0 flex-1 flex-col px-3 pt-3">

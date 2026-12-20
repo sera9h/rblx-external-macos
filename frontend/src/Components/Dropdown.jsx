@@ -289,7 +289,7 @@ export function Dropdown({ options = [], value, onChange, size = "md", label, pl
                         role="listbox"
                         data-solid
                         onMouseDown={(event) => event.preventDefault()}
-                        className={`fixed z-50 flex origin-center flex-col gap-0.5 overflow-y-auto rounded-lg border-2 border-stroke bg-toolbar p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-[opacity,scale,filter] duration-250 ease-slow [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                        className={`fixed z-50 flex origin-center flex-col gap-0.5 overflow-y-auto rounded-lg border-2 border-stroke bg-toolbar p-1 shadow-[0_8px_24px_rgba(0,0,0,0.16)] transition-[opacity,scale,filter] duration-250 ease-slow [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
                             open && shown ? "scale-100 opacity-100 blur-none" : "scale-105 opacity-0 blur-[4px]"
                         } ${open ? "" : "pointer-events-none"}`}
                         style={{

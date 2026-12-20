@@ -217,7 +217,7 @@ function App() {
   const selectOnlyTab = (id) => dispatch({ type: "selectOnly", id });
   const activatePanelTab = (id) => dispatch({ type: "activate", id });
   const closePanelTab = (id) => dispatch({ type: "close", id });
-  // the menu window opens with right shift or the S button on the left, and closes with the red / yellow buttons
+  // the menu window opens and closes with right shift, and also closes with the red / yellow buttons
   const [uiOpen, setUiOpen] = useState(false);
   const hideUi = () => setUiOpen(false);
   useEffect(() => {
@@ -396,19 +396,7 @@ function App() {
 
   return (
     <main className="flex flex-col w-dvw h-dvh" onContextMenu={(event) => event.preventDefault()}>
-      <div className="flex flex-1 min-h-0 items-center pl-4">
-        <button
-          type="button"
-          data-solid={uiOpen ? undefined : ""}
-          aria-label="Open Seraph"
-          onClick={() => setUiOpen(true)}
-          className={`glass grid size-11 cursor-pointer place-items-center rounded-full border border-stroke bg-toolbar text-lg font-semibold text-text-white transition-[opacity,transform] duration-200 hover:bg-hover ${
-            uiOpen ? "pointer-events-none scale-90 opacity-0" : "opacity-100"
-          }`}
-        >
-          S
-        </button>
-      </div>
+      <div className="flex flex-1 min-h-0" />
       <Tab
         sidebar={
           <Sidebar

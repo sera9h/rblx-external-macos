@@ -27,7 +27,7 @@ function Notification({ id, title, message, duration, error, leaving }) {
                 <div className="pb-2">
                     <div
                         data-solid
-                        className={`notification relative w-full overflow-hidden rounded-2xl border-2 border-stroke bg-toolbar shadow-[0_8px_24px_rgba(0,0,0,0.45)] ${
+                        className={`notification relative w-full overflow-hidden rounded-2xl border-2 border-stroke bg-toolbar shadow-[0_8px_24px_rgba(0,0,0,0.16)] ${
                             leaving ? "notification-out pointer-events-none" : "notification-in pointer-events-auto"
                         }`}
                     >

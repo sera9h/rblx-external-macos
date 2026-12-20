@@ -61,7 +61,7 @@ export function KeybindField({ label, value, onChange, compact = false }) {
                     title={value ? `${label}: ${shown}` : `${label} (optional)`}
                     onClick={listen}
                     className={`cursor-pointer rounded-md px-1.5 py-0.5 text-center ${
-                        listening ? "bg-accent/25 text-white" : value ? "bg-white/[0.07] text-text-white/80 hover:bg-white/[0.12]" : "text-text-white/25 hover:text-text-white/60"
+                        listening ? "bg-accent/20 text-text-white" : value ? "bg-black/[0.05] text-text-white/80 hover:bg-black/[0.09]" : "text-text-white/25 hover:text-text-white/60"
                     }`}
                 >
                     {listening ? "press…" : value ? shown : "+ key"}
@@ -88,7 +88,7 @@ export function KeybindField({ label, value, onChange, compact = false }) {
                     type="button"
                     onClick={listen}
                     className={`min-w-20 cursor-pointer rounded-md border px-2 py-1 text-center transition-colors ${
-                        listening ? "border-stroke-light bg-accent/20 text-text-white" : "border-stroke bg-white/[0.06] hover:bg-hover"
+                        listening ? "border-stroke-light bg-accent/20 text-text-white" : "border-stroke bg-white hover:bg-hover"
                     }`}
                 >
                     {listening ? "press a key…" : shown}
