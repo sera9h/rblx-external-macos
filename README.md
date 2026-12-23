@@ -118,6 +118,10 @@ Offsets go to `backend/src/update`. If that folder isn't there, they go to `dump
 - Based on [Noxium Revival](https://github.com/yeenrux/Noxium-Revival)
 - The dumper is inspired by [Theo's Rbx Dumper V2](https://git.imtheo.lol/theo/RbxDumperV2/releases/tag/2.2.4).
 
+### Reusing or forking
+
+You're free to fork Seraph or reuse parts of it. If you do, credit me: tag [@sera9h](https://github.com/sera9h) and link back to this repo in your README or release post.
+
 <div align="center">
   <br>
   <strong>Found a bug or a crash? <a href="https://github.com/sera9h/rblx-external-macos/issues">Open an issue on GitHub</a>.</strong>
