@@ -99,6 +99,7 @@ Type infer(uptr model, uptr humanoid); // from the humanoid, or from the body pa
 bool bodyPart(const std::string& name, Type type);
 const char* part(const std::string& name, Type type);
 const char* const* chain(int index);
+uptr head(uptr model); // the head part, also when the game renames it
 
 }
 

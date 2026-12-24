@@ -35,7 +35,7 @@ static bool pickPart(uptr character, uptr humanoid, const std::string& name, boo
     if (!*wanted)
         return false;
 
-    auto inst = instance::findFirstChild(character, wanted);
+    auto inst = name == "Head" ? rig::head(character) : instance::findFirstChild(character, wanted);
     auto part = memory::read<uptr>(inst + Offsets::BasePart::Primitive);
     visual::Vec3 pos{};
     if (!memory::valid(part) || !memory::read(part + Offsets::Primitive::Position, &pos, sizeof(pos)))

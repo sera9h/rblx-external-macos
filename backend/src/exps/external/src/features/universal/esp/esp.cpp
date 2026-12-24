@@ -188,8 +188,9 @@ static void geometry(uintptr_t character, rig::Type type, const visual::State& s
     bool oriented = basepart::read(instance::findFirstChild(character, "HumanoidRootPart"), root) && finite(root);
     visual::Vec3 lo{INFINITY, INFINITY, INFINITY}, hi{-INFINITY, -INFINITY, -INFINITY};
 
+    auto headInst = rig::head(character);
     for (auto inst : instance::children(character)) {
-        auto name = instance::name(inst);
+        auto name = inst == headInst ? std::string("Head") : instance::name(inst);
         if (!rig::bodyPart(name, type))
             continue;
         basepart::Data part{};
@@ -473,9 +474,9 @@ static void visibilityColor(uptr character, const visual::Vec3& eye, Frame& fram
     if (it != seen.end() && now - it->second.at < std::chrono::milliseconds(80)) {
         visible = it->second.visible;
     } else {
-        for (const char* name : {"Head", "HumanoidRootPart"}) {
+        for (auto inst : {rig::head(character), instance::findFirstChild(character, "HumanoidRootPart")}) {
             basepart::Data part{};
-            if (basepart::read(instance::findFirstChild(character, name), part) && std::isfinite(part.pos.x) && wallcheck::visible(eye, part.pos)) {
+            if (basepart::read(inst, part) && std::isfinite(part.pos.x) && wallcheck::visible(eye, part.pos)) {
                 visible = true;
                 break;
             }
